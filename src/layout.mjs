@@ -140,7 +140,8 @@ ${page.noindex ? '' : `<link rel="canonical" href="${url}">
 <link rel="icon" href="assets/img/logo/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{css}}">
 <script src="{{js}}" defer></script>
 <script type="application/ld+json">${schema(page, url)}</script>
