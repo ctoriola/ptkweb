@@ -1,6 +1,6 @@
 // Every page of the site. Structured content comes from data.mjs.
 import { site, pillars, steps, services, sectors, questions, standards, why, guides, research } from './data.mjs';
-import { esc, photo, icon, button, byPillar, service, PDF } from './layout.mjs';
+import { esc, photo, icon, button, byPillar, service, PDF, brochure } from './layout.mjs';
 
 const crumbs = (list, here) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li>${list.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}<li aria-current="page">${esc(here)}</li></ol></nav>`;
 
@@ -122,7 +122,7 @@ const home = {
         <h2 class="display-2" id="standards-title">Why PrimeTEK?</h2>
         <dl class="standards">${why.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
-    </section>`,
+    </section>${brochure()}`,
 };
 
 /* -------------------------------------------------------------- services */
@@ -299,7 +299,7 @@ const about = {
         <h2 class="display-2">The same standard on every engagement.</h2>
         <dl class="standards">${standards.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
-    </section>`,
+    </section>${brochure()}`,
 };
 
 /* -------------------------------------------------------- exposure check */

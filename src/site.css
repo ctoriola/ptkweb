@@ -311,6 +311,10 @@ legend { display: block; padding: 0; font-weight: 700; font-size: clamp(1.35rem,
 @media (min-width: 1520px) { .contact-side { padding-left: calc((100vw - 1520px) / 2 + var(--gut)); } }
 .first { padding-top: clamp(28px, 4vw, 56px); } .first .crumbs { margin-bottom: 28px; }
 
+/* brochure download */
+.brochure .split { align-items: center; } .brochure .actions { margin-top: 32px; } .brochure .file-note { margin-top: 16px; color: var(--mute); font-size: .95rem; }
+.brochure-cover { width: 100%; height: auto; }
+
 /* closing + footer */
 .closing, .lost { position: relative; overflow: hidden; background: var(--orange); color: var(--ink); padding-block: clamp(80px, 11vw, 176px); } .closing .wrap > * + *, .lost .wrap > * + * { margin-top: 28px; } .closing .wrap, .lost .wrap { position: relative; } .closing .display { max-width: 11em; } .closing .actions { margin-top: 44px; }
 .closing-mark { position: absolute; right: -4vw; top: 50%; translate: 0 -46%; height: 150%; fill: #d94f00; } .lost { min-height: calc(100svh - var(--head)); } .orange + .closing { border-top: 2px solid var(--ink); }
