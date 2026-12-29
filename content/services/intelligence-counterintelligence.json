@@ -1,0 +1,69 @@
+{
+  "name": "Intelligence & Counterintelligence",
+  "pillar": "intelligence",
+  "photo": {
+    "name": "analyst",
+    "pos": "30% 50%"
+  },
+  "short": "Discreet analysis that improves awareness and decisions.",
+  "lead": "Intelligence analysis, counterintelligence and threat assessment, handled discreetly, for national agencies, institutions and organisations with something to protect.",
+  "when": [
+    "Decisions are being made on rumour or on a single source",
+    "You suspect information is leaving the organisation",
+    "You operate where the situation can change in a day",
+    "You need to understand a pattern of incidents, not just count them"
+  ],
+  "scope": [
+    {
+      "title": "Counterintelligence and information control",
+      "text": "Protecting sensitive information and detecting attempts to compromise it, in support of national security objectives."
+    },
+    {
+      "title": "Zero-trust and collusion detection",
+      "text": "Access models that verify every user and system, paired with checks that expose insider collusion before it causes damage."
+    },
+    {
+      "title": "Open-source intelligence fusion",
+      "text": "Public data, social media and metadata analysed together into threat intelligence that clients can act on."
+    },
+    {
+      "title": "Support for classified environments",
+      "text": "Discreet, vetted support for national agencies handling classified material, with strict confidentiality throughout."
+    },
+    {
+      "title": "Situational reporting",
+      "text": "What is happening near your people and operations, and what it means."
+    },
+    {
+      "title": "Decision support",
+      "text": "Clear judgements with stated confidence, ready for leadership."
+    }
+  ],
+  "outputs": [
+    "Assessments with a stated level of confidence",
+    "Reporting at a rhythm you choose",
+    "Counterintelligence recommendations"
+  ],
+  "faq": [
+    {
+      "q": "Is this only for government?",
+      "a": "No. National agencies are one audience. Companies, institutions and critical service operators also need reliable threat understanding."
+    },
+    {
+      "q": "How do you handle sensitive information?",
+      "a": "We agree handling, storage and circulation with you before work begins. Please do not send sensitive details through the website form."
+    },
+    {
+      "q": "Do you work within the law?",
+      "a": "Yes. We collect and analyse information lawfully, and we decline work that asks for anything else."
+    }
+  ],
+  "related": [
+    "strategic-security-advisory",
+    "surveillance-smart-security"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Brochure cover",
+  "name": "brochure/cover",
+  "sizes": [
+    [
+      640,
+      360
+    ],
+    [
+      1200,
+      675
+    ]
+  ],
+  "tone": "original",
+  "share": false
+}

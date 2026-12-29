@@ -1,0 +1,62 @@
+{
+  "title": "Effective security begins with understanding the threat.",
+  "statement": {
+    "title": "Threats are faster, smarter and more unconventional than ever.",
+    "text": "PrimeTEK is built on proactive deterrence and systems-driven security: a strategic force multiplier for an era of dynamic, asymmetric threats.\n\nWe help organisations, institutions and communities anticipate threats, manage risk and build stronger, more resilient security environments. That work rests on {years} years of defence expertise, across {sectors} sectors and environments."
+  },
+  "system": {
+    "title": "Security is a system, not a single solution.",
+    "text": "Effective security requires an integrated system in which intelligence informs strategy, technology supports people, training strengthens capability and preparedness enables effective response."
+  },
+  "path": {
+    "title": "From assessment to action.",
+    "text": "Every engagement follows the same path. You can start at any point on it."
+  },
+  "check": {
+    "title": "How exposed are you? Find out in three minutes.",
+    "text": "Ten plain questions about your organisation. You get a picture of your strengths and gaps, and three things to do first. Nothing you answer leaves your browser."
+  },
+  "sectors": {
+    "title": "Who we work for.",
+    "text": "The risks change with the setting, so the plan does too."
+  },
+  "why": {
+    "title": "Why PrimeTEK?",
+    "items": [
+      {
+        "title": "Intelligence-led",
+        "text": "Threat understanding sits at the centre of effective security planning."
+      },
+      {
+        "title": "Technology-enabled",
+        "text": "Modern technologies enhance awareness, protection and response."
+      },
+      {
+        "title": "Solutions-focused",
+        "text": "We develop solutions around each client’s requirements and reality."
+      },
+      {
+        "title": "Capability-driven",
+        "text": "We build stronger operational capability, not isolated measures."
+      },
+      {
+        "title": "Future-oriented",
+        "text": "We explore approaches and capabilities that address emerging threats."
+      },
+      {
+        "title": "Integrated",
+        "text": "Consulting, intelligence, technology, training and protection work as one framework."
+      }
+    ]
+  },
+  "brochure": {
+    "title": "Take the brochure with you.",
+    "text": "Our services, the sectors we work in, training for schools and worship centres, and our research and development, in one document to read or share with your team.",
+    "label": "Download the brochure",
+    "cover": "brochure/cover"
+  },
+  "seo": {
+    "title": "PrimeTEK SSC | Security & Defence Consultancy, Abuja",
+    "description": "PrimeTEK Safety & Security Consultants helps organisations in Nigeria understand threats, manage risk and build stronger security: advisory, intelligence, protection, cyber, training."
+  }
+}

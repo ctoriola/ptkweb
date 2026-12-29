@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "title": "Assess",
+      "text": "Identify threats and vulnerabilities."
+    },
+    {
+      "title": "Advise",
+      "text": "Strategic, practical guidance."
+    },
+    {
+      "title": "Design",
+      "text": "Integrated people, technology and process."
+    },
+    {
+      "title": "Deploy",
+      "text": "Install systems and protective measures."
+    },
+    {
+      "title": "Train",
+      "text": "Build skills and readiness."
+    },
+    {
+      "title": "Respond",
+      "text": "Prepare for incidents and emergencies."
+    },
+    {
+      "title": "Evolve",
+      "text": "Adapt as threats change."
+    }
+  ]
+}

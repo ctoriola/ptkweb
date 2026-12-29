@@ -1,0 +1,69 @@
+{
+  "name": "Strategic Security Advisory",
+  "pillar": "intelligence",
+  "photo": {
+    "name": "briefing",
+    "pos": "60% 40%"
+  },
+  "short": "Guidance for leaders making security decisions under uncertainty.",
+  "lead": "We help organisations identify risk, prioritise action and make better security decisions in uncertain, high-stakes environments.",
+  "when": [
+    "You are entering a new state, site or market and need to know what you are walking into",
+    "The board is asking whether current security spending is going to the right places",
+    "You have had an incident and need a plan, not a reaction",
+    "Several vendors have quoted and nobody independent has checked the need"
+  ],
+  "scope": [
+    {
+      "title": "Threat and vulnerability picture",
+      "text": "What could happen, how likely it is, and what it would cost you."
+    },
+    {
+      "title": "Risk prioritisation",
+      "text": "A ranked list, so effort and money go to the exposures that matter first."
+    },
+    {
+      "title": "Facility and infrastructure review",
+      "text": "How your buildings, perimeters and access points hold up today."
+    },
+    {
+      "title": "Response and continuity planning",
+      "text": "Who does what when something goes wrong, and how work carries on."
+    },
+    {
+      "title": "Executive and asset protection guidance",
+      "text": "Proportionate measures for the people and property most at risk."
+    },
+    {
+      "title": "Technology and capability alignment",
+      "text": "Which systems to keep, fix, buy or drop."
+    }
+  ],
+  "outputs": [
+    "A written threat and risk picture",
+    "A prioritised action plan",
+    "A briefing for your leadership"
+  ],
+  "faq": [
+    {
+      "q": "What does an advisory engagement include?",
+      "a": "We review your threat profile, operational context, vulnerabilities and current controls, then give clear recommendations matched to your exposure and objectives."
+    },
+    {
+      "q": "Do you help carry the plan out as well?",
+      "a": "Yes. We can support both planning and execution, turning assessment findings into practical measures on the ground."
+    },
+    {
+      "q": "Can you work in high-risk environments?",
+      "a": "Yes. Our approach is designed for complex threat environments where planning and operational discipline are essential."
+    }
+  ],
+  "related": [
+    "threat-risk-assessment",
+    "intelligence-counterintelligence"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

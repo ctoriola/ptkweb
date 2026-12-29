@@ -1,0 +1,69 @@
+{
+  "name": "Training & Simulation",
+  "pillar": "training",
+  "photo": {
+    "name": "operator",
+    "pos": "50% 35%"
+  },
+  "short": "Practise under pressure before it is real.",
+  "lead": "Practical training and simulation that build the skills, knowledge and readiness people need in real situations.",
+  "when": [
+    "You have procedures that nobody has ever practised",
+    "New guards, drivers or managers have started",
+    "Staff work in or travel to higher-risk areas",
+    "A recent incident showed hesitation or confusion"
+  ],
+  "scope": [
+    {
+      "title": "Leadership and command courses",
+      "text": "For the people who decide and direct under pressure."
+    },
+    {
+      "title": "Tactical field training",
+      "text": "Field training and operational drills."
+    },
+    {
+      "title": "Combat simulators",
+      "text": "Virtual and augmented-reality combat simulators."
+    },
+    {
+      "title": "Public safety",
+      "text": "Public safety and civil contingency training."
+    },
+    {
+      "title": "World-class simulations",
+      "text": "For military, intelligence and emergency response fluency."
+    },
+    {
+      "title": "Schools and worship centres",
+      "text": "Programmes for teachers, students, clergy, ushers and congregations."
+    }
+  ],
+  "outputs": [
+    "A programme matched to your roles",
+    "Exercises run where your people work",
+    "A readiness report with next steps"
+  ],
+  "faq": [
+    {
+      "q": "Who is the training for?",
+      "a": "Security teams, managers, drivers, front-desk staff and general staff. Content changes with the role."
+    },
+    {
+      "q": "Can you train at our site?",
+      "a": "Yes, and it usually works better. People remember what they practised in the place they work."
+    },
+    {
+      "q": "How often should we repeat it?",
+      "a": "Once a year is a sensible minimum, with shorter refreshers for people in security roles."
+    }
+  ],
+  "related": [
+    "emergency-disaster-response",
+    "protective-security"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

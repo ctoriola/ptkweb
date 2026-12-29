@@ -1,0 +1,69 @@
+{
+  "name": "Threat & Risk Assessment",
+  "pillar": "intelligence",
+  "photo": {
+    "name": "patrol",
+    "pos": "35% 40%"
+  },
+  "short": "Find the vulnerabilities first, and rank what to fix.",
+  "lead": "A structured look at your people, sites and operations that identifies vulnerabilities and puts practical protection measures in order.",
+  "when": [
+    "It has been more than a year since anyone reviewed your security",
+    "You are opening, moving or expanding a site",
+    "An insurer, donor, regulator or client wants evidence of your risk controls",
+    "The threat around you has changed"
+  ],
+  "scope": [
+    {
+      "title": "Threat identification",
+      "text": "Who or what could harm you: crime, insiders, unrest, cyber, natural hazards."
+    },
+    {
+      "title": "Site and process walk-through",
+      "text": "Perimeter, entry, storage, cash, data and out-of-hours routines."
+    },
+    {
+      "title": "Gap analysis",
+      "text": "Terrain, GIS mapping and behavioural patterns combined to show where a site is most exposed and what to fix first."
+    },
+    {
+      "title": "Impact and likelihood rating",
+      "text": "A consistent scale, so different risks can be compared fairly."
+    },
+    {
+      "title": "Control recommendations",
+      "text": "Quick fixes, planned improvements and longer-term investment."
+    },
+    {
+      "title": "Review schedule",
+      "text": "When to look again, and what should trigger an early review."
+    }
+  ],
+  "outputs": [
+    "A risk register you can maintain",
+    "Findings with photographs and locations",
+    "Recommendations in priority order"
+  ],
+  "faq": [
+    {
+      "q": "How often should we reassess?",
+      "a": "At least once a year, and sooner after an incident, a move, a major change in staff or a shift in the local threat."
+    },
+    {
+      "q": "Will it disrupt our operations?",
+      "a": "We plan the visit around your working day. Some checks are more useful when things run normally."
+    },
+    {
+      "q": "Who sees the findings?",
+      "a": "Only the people you name. An assessment lists your weak points, so agree the circulation list before we start."
+    }
+  ],
+  "related": [
+    "strategic-security-advisory",
+    "physical-infrastructure-protection"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

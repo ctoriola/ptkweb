@@ -1,0 +1,20 @@
+{
+  "name": "Communities",
+  "text": "Estates, towns and local groups working out how to look after each other.",
+  "detail": [
+    {
+      "title": "Gated estates and residential areas",
+      "text": "Peace of mind for residents, with vehicle tracking, face-tagged entry logs, smart visitor management and centralised mobile monitoring."
+    }
+  ],
+  "risks": [
+    "Slow or unclear response",
+    "No shared way to report concerns",
+    "Flood, fire and local unrest"
+  ],
+  "services": [
+    "emergency-disaster-response",
+    "training-simulation",
+    "strategic-security-advisory"
+  ]
+}

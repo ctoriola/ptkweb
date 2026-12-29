@@ -1,15 +1,30 @@
 {
   "name": "ptkweb-build",
   "private": true,
-  "description": "Builds the PrimeTEK site from src/. Run `npm install && npm run build` in this folder.",
+  "description": "Builds the PrimeTEK site and its CMS. See README.md.",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "brand": "node build.mjs --brand"
+    "brand": "node build.mjs --brand",
+    "dev": "node dev.mjs",
+    "test": "node --test ../tests/api.test.mjs",
+    "test:admin": "node --test ../tests/admin.test.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "esbuild": "^0.25.0",
     "lightningcss": "^1.29.0",
     "playwright-core": "^1.55.0"
+  },
+  "dependencies": {
+    "@jsquash/webp": "^1.5.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "engines": {
+    "node": ">=20.11"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "title": "Tell us what you are protecting.",
+  "next": {
+    "title": "What happens next",
+    "items": [
+      "We read your brief and contact you to understand the situation.",
+      "We agree how to share anything sensitive safely.",
+      "You get a proposed scope before any work starts."
+    ]
+  },
+  "form": {
+    "title": "Send a short brief",
+    "text": "Please leave out passwords, guard schedules, locations of valuables or anything else sensitive."
+  },
+  "seo": {
+    "title": "Contact PrimeTEK SSC | Security Consultants in Abuja",
+    "description": "Talk to PrimeTEK in Abuja about advisory, assessment, protection, cybersecurity or training. Call +234 806 840 0087 or send a short brief."
+  }
+}

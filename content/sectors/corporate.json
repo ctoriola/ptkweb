@@ -1,0 +1,24 @@
+{
+  "name": "Corporate organisations",
+  "text": "Security that protects staff, premises and data without slowing the business.",
+  "detail": [
+    {
+      "title": "Banks and financial institutions",
+      "text": "Layered access control, surveillance and incident escalation for branches, cash-handling areas and data environments."
+    },
+    {
+      "title": "Commercial spaces",
+      "text": "Cost-effective, plug-and-play systems with 24/7 support and mobile alerts for retail shops and SMEs."
+    }
+  ],
+  "risks": [
+    "Fraud, theft and insider misuse",
+    "Travelling staff and executives",
+    "Phishing and payment scams"
+  ],
+  "services": [
+    "threat-risk-assessment",
+    "cybersecurity-digital-defence",
+    "protective-security"
+  ]
+}

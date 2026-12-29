@@ -1,0 +1,16 @@
+{
+  "title": "Monitors",
+  "name": "monitors",
+  "sizes": [
+    [
+      640,
+      480
+    ],
+    [
+      992,
+      744
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

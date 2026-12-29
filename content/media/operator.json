@@ -1,0 +1,20 @@
+{
+  "title": "Operator",
+  "name": "operator",
+  "sizes": [
+    [
+      640,
+      750
+    ],
+    [
+      1024,
+      1199
+    ],
+    [
+      1600,
+      1874
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

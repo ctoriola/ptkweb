@@ -1,0 +1,21 @@
+{
+  "phone": "+234 (0) 806 840 0087",
+  "email": "info@primetekssc.ng",
+  "city": "Abuja, Nigeria",
+  "name": "PrimeTEK Safety & Security Consultants Ltd",
+  "short": "PrimeTEK SSC",
+  "since": 2012,
+  "about": "Nigerian security and defence consultancy covering advisory, risk assessment, intelligence, protective security, infrastructure protection, surveillance, cybersecurity, training and emergency response.",
+  "emergency": "If life is in danger, call 112 first.",
+  "announcement": {
+    "on": false,
+    "text": "",
+    "href": "",
+    "label": ""
+  },
+  "closing": {
+    "title": "Your security challenge is our starting point.",
+    "text": "Let’s understand your environment. Let’s identify the risks. Let’s build the right solution. Security is no longer optional. It must be intelligent.",
+    "label": "Request a consultation"
+  }
+}

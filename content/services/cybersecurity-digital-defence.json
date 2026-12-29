@@ -1,0 +1,69 @@
+{
+  "name": "Cybersecurity & Digital Defence",
+  "pillar": "technology",
+  "photo": {
+    "name": "keyboard",
+    "pos": "60% 40%"
+  },
+  "short": "Protect the systems and information your work depends on.",
+  "lead": "Cyber-physical defence that strengthens your digital security posture, identifies vulnerabilities and protects critical information and systems.",
+  "when": [
+    "Staff have been caught by phishing or payment fraud",
+    "You have never tested restoring from a backup",
+    "Doors, cameras or machinery are connected to your office network",
+    "A client or regulator has asked about your data protection"
+  ],
+  "scope": [
+    {
+      "title": "Zero-trust and AI threat hunting",
+      "text": "Architecture that verifies every connection, backed by AI-assisted hunting for threats already inside critical national infrastructure."
+    },
+    {
+      "title": "Threat intelligence and attack-surface management",
+      "text": "A continuous view of what attackers can see and reach, so weaknesses are closed before they are exploited."
+    },
+    {
+      "title": "Secure design and SOC deployment",
+      "text": "Infrastructure built secure from the start, with Security Operations Centres set up to monitor around the clock."
+    },
+    {
+      "title": "Access and identity",
+      "text": "Strong login, sensible permissions and a clean exit when people leave."
+    },
+    {
+      "title": "Data integrity and backup",
+      "text": "Copies you have actually restored from."
+    },
+    {
+      "title": "Incident readiness",
+      "text": "What to do in the first hour, and who to call."
+    }
+  ],
+  "outputs": [
+    "A ranked list of weaknesses and fixes",
+    "An access and backup plan",
+    "A first-hour incident checklist"
+  ],
+  "faq": [
+    {
+      "q": "We are small. Is this for us?",
+      "a": "Yes. Smaller organisations are often targeted because the basics are missing, and the basics are affordable."
+    },
+    {
+      "q": "We think we have been breached. What now?",
+      "a": "Disconnect affected machines from the network but leave them switched on, change important passwords from a clean device, and call us."
+    },
+    {
+      "q": "Does this cover data protection law?",
+      "a": "We help with the security measures the Nigeria Data Protection Act expects. For legal advice, use a lawyer or a licensed compliance organisation."
+    }
+  ],
+  "related": [
+    "surveillance-smart-security",
+    "emergency-disaster-response"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Keyboard",
+  "name": "keyboard",
+  "sizes": [
+    [
+      640,
+      749
+    ],
+    [
+      1024,
+      1198
+    ],
+    [
+      1600,
+      1872
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

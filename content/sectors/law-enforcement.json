@@ -1,0 +1,36 @@
+{
+  "name": "Law enforcement",
+  "text": "Better information, better equipment and better-prepared officers.",
+  "detail": [
+    {
+      "title": "Policing modernisation",
+      "text": "Bespoke equipment, systems and process upgrades that bring forces up to 21st-century standards while respecting local realities."
+    },
+    {
+      "title": "Tactical, command and community training",
+      "text": "Practical programmes for frontline officers and commanders, from tactical response to community policing, built around real operating conditions."
+    },
+    {
+      "title": "Surveillance and digital evidence",
+      "text": "Integrated surveillance and tracking tools linked to secure digital evidence chains, so what is collected holds up in investigation and court."
+    },
+    {
+      "title": "De-escalation and community dialogue",
+      "text": "Frameworks that help officers defuse tension and keep communities on side, because public trust is part of public safety."
+    },
+    {
+      "title": "Cross-agency coordination",
+      "text": "Shared procedures and communication links that let police and partner agencies act as one team."
+    }
+  ],
+  "risks": [
+    "Decisions made without a full picture",
+    "Officer safety in the field",
+    "Evidence that is lost or challenged"
+  ],
+  "services": [
+    "surveillance-smart-security",
+    "training-simulation",
+    "intelligence-counterintelligence"
+  ]
+}

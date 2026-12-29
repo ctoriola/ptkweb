@@ -1,0 +1,69 @@
+{
+  "name": "Physical & Infrastructure Protection",
+  "pillar": "protection",
+  "photo": {
+    "name": "monitors",
+    "pos": "50% 50%"
+  },
+  "short": "Perimeters, access and barriers for sites that cannot stop.",
+  "lead": "Secure perimeter design, access control, barriers and protective systems, built around the importance and operating needs of each site.",
+  "when": [
+    "You run a site whose failure would affect many other people",
+    "Your fence, gates and guards were added at different times by different people",
+    "You cannot say with certainty who is on site right now",
+    "Theft, vandalism or intrusion keeps coming back"
+  ],
+  "scope": [
+    {
+      "title": "Layered defence",
+      "text": "Overlapping physical and digital protection for energy grids, telecoms and transport corridors, so no single failure exposes the whole system."
+    },
+    {
+      "title": "Perimeter and cyber-physical protection",
+      "text": "Pressure-sensitive fencing, UAV patrols and SCADA-safe cyber modules that protect plant and control systems without disrupting operations."
+    },
+    {
+      "title": "Advanced access control",
+      "text": "Multi-factor authentication: biometric, RFID, keycard and mobile credentials."
+    },
+    {
+      "title": "Secure visitor management",
+      "text": "E-kiosks, QR entry and ID verification."
+    },
+    {
+      "title": "Vehicle access automation",
+      "text": "Boom barriers, bollards and road blockers."
+    },
+    {
+      "title": "Time and attendance",
+      "text": "Anti-passback and tailgating prevention."
+    }
+  ],
+  "outputs": [
+    "A protection design for the site",
+    "Specifications a contractor can price",
+    "Operating procedures for guards and staff"
+  ],
+  "faq": [
+    {
+      "q": "Can you work with what we already have?",
+      "a": "Yes. Most sites have useful parts that were never joined up. We start there before recommending anything new."
+    },
+    {
+      "q": "Which kinds of sites do you cover?",
+      "a": "Critical infrastructure, government facilities, corporate premises, schools, worship centres and other high-value facilities."
+    },
+    {
+      "q": "Do you supervise installation?",
+      "a": "We can support deployment, checking that what is installed matches the design and that your people can run it."
+    }
+  ],
+  "related": [
+    "surveillance-smart-security",
+    "threat-risk-assessment"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

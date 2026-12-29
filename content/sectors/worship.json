@@ -1,0 +1,40 @@
+{
+  "name": "Worship centres",
+  "text": "Protection that preserves dignity, faith and communal confidence, rooted in respect for religious decorum.",
+  "detail": [
+    {
+      "title": "Infrastructure and surveillance",
+      "text": "AI-enabled CCTV with discreet placement, biometric access gates and controlled entry zones, and panic alarms integrated with local enforcement units."
+    },
+    {
+      "title": "Vehicles and outdoor events",
+      "text": "Vehicle screening, anti-ram bollards, and drone surveillance for outdoor crusades and large religious events."
+    },
+    {
+      "title": "Clergy and leadership training",
+      "text": "Security consciousness, evacuation planning, crowd risk management and how to handle threat disclosures."
+    },
+    {
+      "title": "Volunteers and ushers",
+      "text": "Access control, search protocols, suspicious behaviour detection and first responder communication."
+    },
+    {
+      "title": "Congregation-wide drills",
+      "text": "Age-appropriate emergency drills, shelter-in-place training and mass casualty preparedness."
+    },
+    {
+      "title": "Risk assessment and advisory",
+      "text": "Site-specific vulnerability audits and threat profiling, inter-agency liaison, and advice on countering religious extremism and crisis communication."
+    }
+  ],
+  "risks": [
+    "Crowd movement and evacuation",
+    "Volunteers with little security training",
+    "Attack or theft during services"
+  ],
+  "services": [
+    "threat-risk-assessment",
+    "training-simulation",
+    "emergency-disaster-response"
+  ]
+}

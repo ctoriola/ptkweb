@@ -1,0 +1,121 @@
+{
+  "title": "Privacy, in plain terms.",
+  "body": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "This website"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The site sets no cookies and has no analytics, advertising or tracking scripts. Fonts and images come from our own server. Like most web servers, ours may keep standard technical logs, such as IP address and time of visit, for security and troubleshooting."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "The exposure check"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your answers are worked out in your browser. We never see them unless you choose “Send this to PrimeTEK” and then submit the contact form. They are cleared when you close the tab."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "When you contact us"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "We receive what you put in your message: your name, contact details and what you tell us about your situation. We use it to reply, to discuss your needs and to prepare a proposal if you ask for one. We do not sell it."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Please don’t send sensitive security details through the website. We will agree a safer way with you first."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Your rights"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Under the Nigeria Data Protection Act 2023 you can ask what personal data we hold about you, and ask us to correct or delete it. Write to "
+          },
+          {
+            "type": "text",
+            "text": "{email}",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "mailto:{email}"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ". You can also complain to the Nigeria Data Protection Commission."
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "title": "Privacy | PrimeTEK SSC",
+    "description": "What the PrimeTEK website does and does not do with your information."
+  }
+}

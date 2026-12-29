@@ -1,0 +1,113 @@
+{
+  "title": "Securing people. Protecting assets. Strengthening resilience.",
+  "lead": "PrimeTEK Safety & Security Consultants Ltd is a security and defence solutions company, working from Abuja since 2012.",
+  "photo": {
+    "name": "briefing",
+    "pos": "58% 40%"
+  },
+  "intro": {
+    "title": "A security partner built around intelligence and preparedness.",
+    "text": "Security challenges are becoming more complex. Organisations face physical threats, cyber risks, evolving criminal activity and weaknesses in critical infrastructure, often at the same time.\n\nOur approach rests on a simple principle: effective security begins with understanding the threat. We work closely with clients to understand their environment, identify vulnerabilities and assess risk. Then we develop practical measures for their specific needs.\n\nWe bring together strategic consulting, intelligence, technology, surveillance, protective security, cybersecurity, training and emergency preparedness, so that each part supports the rest."
+  },
+  "vision": {
+    "title": "Our vision",
+    "line": "A safer, more secure and resilient future.",
+    "text": "We envision a future where organisations, institutions and communities are better prepared to understand, prevent and respond to security threats."
+  },
+  "mission": {
+    "title": "Our mission",
+    "line": "To deliver security solutions that make a difference.",
+    "text": "We provide professional, intelligent and technology-enabled solutions that help clients protect their people, assets, information and operations."
+  },
+  "guides": {
+    "title": "What guides everything we do.",
+    "items": [
+      {
+        "title": "Intelligence",
+        "text": "We lock on to the threat early. Understanding the environment comes first, so every decision that follows is made with the facts already in hand."
+      },
+      {
+        "title": "Precision",
+        "text": "Clean lines, no hesitation. Every assessment, system and action is specified once, built to standard and held to it, even under pressure."
+      },
+      {
+        "title": "Protection",
+        "text": "Protection is pursuit, not a wall that waits to be tested. We position ahead of the threat so we can meet it before it arrives."
+      }
+    ]
+  },
+  "people": {
+    "title": "Top management.",
+    "items": [
+      {
+        "name": "Dr. Ese Okotie",
+        "role": "Chairman/Managing Director",
+        "text": "A seasoned entrepreneur, CEO, business consultant and security expert with decades of experience spanning civil and maritime construction, ICT, defence, energy and renewables, media, manufacturing, oil and gas, e-commerce, automotive, logistics, aviation and agriculture.\n\nAn innovative and driven leader, he served as an Executive Board Member of K3 Solar (UK) and later as Managing Director of Sales Media Evolution (D-banner Africa), United Kingdom. The company delivered pioneering services to major clients, including Walt Disney, Virgin, Chrysler Dodge, BBC and Tesco."
+      }
+    ]
+  },
+  "sides": {
+    "title": "Strategy on one side, capability on the other.",
+    "text": "Advice only helps if it can be put into practice. We work out what you need, then help you put it in place.",
+    "left": {
+      "title": "Strategy",
+      "text": "Advisory, intelligence, risk assessment and protection planning. You learn what you face, what matters most and what to do first."
+    },
+    "right": {
+      "title": "Capability",
+      "text": "Surveillance, access control, cyber defence, defence technology and training. Your people get the systems and the skills to carry the plan out."
+    }
+  },
+  "research": {
+    "title": "Research and development: the nucleus of our innovation.",
+    "text": "We bridge the gap between theory and theatre, between conceptual security frameworks and functional, deployable technologies. The aim is indigenous security and defence capability for Nigeria.",
+    "items": [
+      {
+        "title": "Applied defence innovation",
+        "text": "We translate strategic gaps and field realities into solutions, from ruggedised surveillance systems and modular command posts to custom riot-control gear and unmanned reconnaissance tools."
+      },
+      {
+        "title": "Human-centric systems design",
+        "text": "We understand the operational nuances of uniformed services, and develop solutions that are intuitive, field-adapted and mission-ready: tactical wearables, mobile command kits and rapid deployment shelters."
+      },
+      {
+        "title": "Local intelligence, indigenous response",
+        "text": "Our R&D draws on local terrain, behavioural patterns, insurgency trends and logistics bottlenecks, so that every innovation is fit for purpose and culturally aware."
+      },
+      {
+        "title": "Collaborative prototyping",
+        "text": "A barricade that folds in 3 seconds, a drone that survives tropical dust storms, a training platform that simulates an active battlefield: we turn raw ideas into field-proven outcomes."
+      }
+    ],
+    "label": "Defence technology support",
+    "service": "defence-technology-support"
+  },
+  "path": {
+    "title": "How we work."
+  },
+  "standards": {
+    "title": "The same standard on every engagement.",
+    "items": [
+      {
+        "title": "Technical excellence",
+        "text": "Engineering and delivery to specification."
+      },
+      {
+        "title": "Data security",
+        "text": "Client information handled and protected with care, from first call to final report."
+      },
+      {
+        "title": "Disciplined systems",
+        "text": "Technology administered to rigorous standards, by people who know how to run it."
+      },
+      {
+        "title": "Operational integrity",
+        "text": "Work carried out as it was planned and briefed."
+      }
+    ]
+  },
+  "seo": {
+    "title": "About PrimeTEK SSC | Security & Defence Consultants, Abuja",
+    "description": "PrimeTEK Safety & Security Consultants Ltd is a Nigerian security and defence solutions company working since 2012 across advisory, intelligence, technology, protection and training."
+  }
+}
