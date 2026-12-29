@@ -32,13 +32,13 @@ export const pillars = [
 ];
 
 export const steps = [
-  ['Assess', 'We identify threats, vulnerabilities and areas of exposure.'],
-  ['Advise', 'You get strategic guidance and practical recommendations.'],
-  ['Design', 'We develop one framework for people, technology and process.'],
-  ['Deploy', 'We support the rollout of systems, equipment and protective measures.'],
-  ['Train', 'Your people build the knowledge, skills and preparedness to run it.'],
-  ['Respond', 'You are ready for incidents, emergencies and changing threats.'],
-  ['Evolve', 'We adapt the plan as your environment changes.'],
+  ['Assess', 'Identify threats and vulnerabilities.'],
+  ['Advise', 'Strategic, practical guidance.'],
+  ['Design', 'Integrated people, technology and process.'],
+  ['Deploy', 'Install systems and protective measures.'],
+  ['Train', 'Build skills and readiness.'],
+  ['Respond', 'Prepare for incidents and emergencies.'],
+  ['Evolve', 'Adapt as threats change.'],
 ];
 
 export const services = [
@@ -71,7 +71,7 @@ export const services = [
     scope: [
       ['Threat identification', 'Who or what could harm you: crime, insiders, unrest, cyber, natural hazards.'],
       ['Site and process walk-through', 'Perimeter, entry, storage, cash, data and out-of-hours routines.'],
-      ['Vulnerability analysis', 'Where a threat could get through the controls you have now.'],
+      ['Gap analysis', 'Terrain, GIS mapping and behavioural patterns combined to show where a site is most exposed and what to fix first.'],
       ['Impact and likelihood rating', 'A consistent scale, so different risks can be compared fairly.'],
       ['Control recommendations', 'Quick fixes, planned improvements and longer-term investment.'],
       ['Review schedule', 'When to look again, and what should trigger an early review.'],
@@ -90,11 +90,11 @@ export const services = [
     lead: 'Intelligence analysis, counterintelligence and threat assessment, handled discreetly, for national agencies, institutions and organisations with something to protect.',
     when: ['Decisions are being made on rumour or on a single source', 'You suspect information is leaving the organisation', 'You operate where the situation can change in a day', 'You need to understand a pattern of incidents, not just count them'],
     scope: [
-      ['Threat monitoring and analysis', 'Relevant information collected lawfully, assessed and explained.'],
+      ['Counterintelligence and information control', 'Protecting sensitive information and detecting attempts to compromise it, in support of national security objectives.'],
+      ['Zero-trust and collusion detection', 'Access models that verify every user and system, paired with checks that expose insider collusion before it causes damage.'],
+      ['Open-source intelligence fusion', 'Public data, social media and metadata analysed together into threat intelligence that clients can act on.'],
+      ['Support for classified environments', 'Discreet, vetted support for national agencies handling classified material, with strict confidentiality throughout.'],
       ['Situational reporting', 'What is happening near your people and operations, and what it means.'],
-      ['Insider risk', 'Reducing the chance that access or trust is misused.'],
-      ['Information protection', 'How sensitive material is shared, stored and discussed.'],
-      ['Incident pattern analysis', 'Linking events to find cause, method and likely next steps.'],
       ['Decision support', 'Clear judgements with stated confidence, ready for leadership.'],
     ],
     outputs: ['Assessments with a stated level of confidence', 'Reporting at a rhythm you choose', 'Counterintelligence recommendations'],
@@ -108,14 +108,14 @@ export const services = [
   {
     slug: 'protective-security', name: 'Protective Security', pillar: 'protection', photo: 'lookout', pos: '62% 50%',
     short: 'Executive, VIP and event protection built around the principal.',
-    lead: 'Executive protection, VIP security and tailored protective solutions for individuals, organisations, facilities and high-value assets.',
+    lead: 'Protection built around the people and assets that matter most: executive protection, VIP security and tailored protective solutions.',
     when: ['A role, dispute or public profile has raised someone’s risk', 'Executives, guests or investors are travelling to unfamiliar places', 'You are hosting an event with prominent guests', 'High-value goods or documents need to move safely'],
     scope: [
-      ['Principal risk profile', 'What the person does, where they go and who might target them.'],
+      ['Executive protection and VIP security', 'Protective intelligence and high-efficiency executive security.'],
+      ['Anticipatory threat feeds', 'Digital exposure alerts and anomaly detection.'],
+      ['Escort teams', 'Protocol-trained, with counter-surveillance awareness.'],
+      ['Diplomatic protocol', 'Protocol mastery and media shielding for high-profile principals.'],
       ['Journey planning', 'Routes, timings, alternatives and safe places along the way.'],
-      ['Advance work', 'Venues, hotels and offices checked before arrival.'],
-      ['Close protection planning', 'The right level of cover for the risk, without needless display.'],
-      ['Home and office security', 'The two places where routine makes people easiest to find.'],
       ['Event security', 'Access, crowd movement, medical cover and evacuation.'],
     ],
     outputs: ['A protection plan matched to the risk', 'Journey and venue briefings', 'Clear contacts and escalation steps'],
@@ -132,12 +132,12 @@ export const services = [
     lead: 'Secure perimeter design, access control, barriers and protective systems, built around the importance and operating needs of each site.',
     when: ['You run a site whose failure would affect many other people', 'Your fence, gates and guards were added at different times by different people', 'You cannot say with certainty who is on site right now', 'Theft, vandalism or intrusion keeps coming back'],
     scope: [
-      ['Perimeter design', 'Layers that deter, detect and delay, in that order.'],
-      ['Access control', 'Staff, visitors, contractors and vehicles, day and night.'],
-      ['Barriers and hardening', 'Gates, doors, glazing, lighting and vehicle barriers.'],
-      ['Guard force planning', 'Posts, patrols, instructions and supervision that make sense.'],
-      ['Criticality review', 'Which assets everything else depends on, and what backs them up.'],
-      ['Integration', 'Barriers, cameras, alarms and people working as one system.'],
+      ['Layered defence', 'Overlapping physical and digital protection for energy grids, telecoms and transport corridors, so no single failure exposes the whole system.'],
+      ['Perimeter and cyber-physical protection', 'Pressure-sensitive fencing, UAV patrols and SCADA-safe cyber modules that protect plant and control systems without disrupting operations.'],
+      ['Advanced access control', 'Multi-factor authentication: biometric, RFID, keycard and mobile credentials.'],
+      ['Secure visitor management', 'E-kiosks, QR entry and ID verification.'],
+      ['Vehicle access automation', 'Boom barriers, bollards and road blockers.'],
+      ['Time and attendance', 'Anti-passback and tailgating prevention.'],
     ],
     outputs: ['A protection design for the site', 'Specifications a contractor can price', 'Operating procedures for guards and staff'],
     faq: [
@@ -150,15 +150,18 @@ export const services = [
   {
     slug: 'surveillance-smart-security', name: 'Surveillance & Smart Security', pillar: 'technology', photo: 'control-room', pos: '55% 60%',
     short: 'See more, sooner, and act on it.',
-    lead: 'Surveillance, reconnaissance and connected security systems that improve visibility, response speed and evidence-led awareness.',
+    lead: 'Next-generation surveillance, access control and AI that improve visibility, response speed and evidence-led awareness.',
     when: ['You have cameras, but only look at them after something has happened', 'Alarms go off so often that people ignore them', 'Sites are spread out and nobody has a single view', 'You need footage and records that stand up later'],
     scope: [
-      ['Coverage design', 'Cameras and sensors placed for the threats you face, not for the brochure.'],
-      ['Control room planning', 'Layout, staffing, procedures and what to do on each alert.'],
-      ['Smart security environments', 'Access, alarms, video and lighting that respond to each other.'],
-      ['Remote and wide-area monitoring', 'Options for long perimeters and hard-to-reach places.'],
+      ['CCTV and smart surveillance', 'AI-enabled CCTV with discreet placement, and smart city integration.'],
+      ['Perimeter and patrol', 'IoT-based perimeter security, with autonomous patrol and robotic surveillance.'],
+      ['Surveillance platforms', 'Persistent platforms for urban and difficult terrain, with fixed and mobile units.'],
+      ['Aerial reconnaissance', 'Unmanned aerial surveillance (UAS), aerial reconnaissance and data fusion.'],
+      ['Covert support', 'Covert and counter-surveillance support.'],
+      ['Threat prediction', 'Machine-learning models for behavioural threat prediction.'],
+      ['Geo-fencing and route planning', 'Geo-fencing alerts and AI-assisted route planning for high-value assets.'],
+      ['Integrated response', 'Automated incident escalation, integrated with law enforcement and command centres.'],
       ['Power and connectivity', 'Systems that keep working through outages.'],
-      ['Evidence and retention', 'Footage kept securely, for the right time, by the right people.'],
     ],
     outputs: ['A surveillance and sensor design', 'Alert and response procedures', 'A handover your operators can use'],
     faq: [
@@ -174,10 +177,10 @@ export const services = [
     lead: 'Cyber-physical defence that strengthens your digital security posture, identifies vulnerabilities and protects critical information and systems.',
     when: ['Staff have been caught by phishing or payment fraud', 'You have never tested restoring from a backup', 'Doors, cameras or machinery are connected to your office network', 'A client or regulator has asked about your data protection'],
     scope: [
-      ['Security posture review', 'Accounts, devices, networks, cloud services and suppliers.'],
-      ['Vulnerability identification', 'Weaknesses found, explained in plain language and ranked.'],
+      ['Zero-trust and AI threat hunting', 'Architecture that verifies every connection, backed by AI-assisted hunting for threats already inside critical national infrastructure.'],
+      ['Threat intelligence and attack-surface management', 'A continuous view of what attackers can see and reach, so weaknesses are closed before they are exploited.'],
+      ['Secure design and SOC deployment', 'Infrastructure built secure from the start, with Security Operations Centres set up to monitor around the clock.'],
       ['Access and identity', 'Strong login, sensible permissions and a clean exit when people leave.'],
-      ['Cyber-physical protection', 'Keeping cameras, access control and industrial systems out of reach.'],
       ['Data integrity and backup', 'Copies you have actually restored from.'],
       ['Incident readiness', 'What to do in the first hour, and who to call.'],
     ],
@@ -195,12 +198,12 @@ export const services = [
     lead: 'Practical training and simulation that build the skills, knowledge and readiness people need in real situations.',
     when: ['You have procedures that nobody has ever practised', 'New guards, drivers or managers have started', 'Staff work in or travel to higher-risk areas', 'A recent incident showed hesitation or confusion'],
     scope: [
-      ['Security awareness', 'What every member of staff should notice, report and avoid.'],
-      ['Guard and officer training', 'Observation, access control, communication and proportionate response.'],
-      ['Scenario simulation', 'Realistic exercises that test decisions as well as drills.'],
-      ['Leadership exercises', 'Tabletop sessions where managers work through a crisis.'],
-      ['Travel and field safety', 'Preparation for people who work away from base.'],
-      ['Readiness review', 'An honest account of what went well and what to repeat.'],
+      ['Leadership and command courses', 'For the people who decide and direct under pressure.'],
+      ['Tactical field training', 'Field training and operational drills.'],
+      ['Combat simulators', 'Virtual and augmented-reality combat simulators.'],
+      ['Public safety', 'Public safety and civil contingency training.'],
+      ['World-class simulations', 'For military, intelligence and emergency response fluency.'],
+      ['Schools and worship centres', 'Programmes for teachers, students, clergy, ushers and congregations.'],
     ],
     outputs: ['A programme matched to your roles', 'Exercises run where your people work', 'A readiness report with next steps'],
     faq: [
@@ -216,12 +219,15 @@ export const services = [
     lead: 'Disaster response, humanitarian support and emergency preparedness that strengthen an organisation’s ability to absorb a shock and recover.',
     when: ['Your emergency plan is a document nobody can find', 'You are responsible for the safety of large groups of people', 'Flood, fire, unrest or evacuation is a realistic prospect', 'You deliver aid or services in fragile places'],
     scope: [
+      ['Crisis resilience', 'Integrated technology and logistics for crisis resilience.'],
+      ['Early warning', 'Early warning and disaster simulation.'],
+      ['Mobile command', 'Mobile command and relief units.'],
+      ['Search and rescue', 'Search and rescue (SAR) operations.'],
+      ['Post-disaster security', 'Security and resource protection after the event.'],
+      ['First responder readiness', 'Incident Command System (ICS) modules and field kits that give paramedical and rescue teams a clear structure and the right supplies from the first minutes.'],
       ['Emergency planning', 'Short, usable plans for the events you are most likely to face.'],
-      ['Roles and call trees', 'Who decides, who calls, who stands in when they are away.'],
       ['Evacuation and shelter', 'Routes, muster points and people who need extra help.'],
-      ['Drills and exercises', 'Practice that finds problems while they are still cheap.'],
       ['Humanitarian support', 'Security planning for relief work and the people who deliver it.'],
-      ['Recovery', 'Getting people, premises and operations working again.'],
     ],
     outputs: ['Emergency plans people can follow', 'A tested contact and escalation chain', 'A drill schedule and review notes'],
     faq: [
@@ -237,12 +243,12 @@ export const services = [
     lead: 'Procurement, deployment and operational support for defence and security equipment, with access to the wider PrimeTEK group.',
     when: ['You need equipment specified by need, not by catalogue', 'Existing equipment is idle for lack of training, parts or support', 'You are considering unmanned or surveillance platforms', 'You want indigenous capability in the solution'],
     scope: [
-      ['Requirement definition', 'Mission, users, terrain, climate and support, agreed first.'],
-      ['Procurement support', 'Specifications, comparison and evaluation of options.'],
-      ['Deployment', 'Delivery, commissioning and acceptance checks.'],
-      ['Operator training', 'People ready to use and care for the equipment.'],
+      ['Needs assessment', 'Needs assessment and technical specification drafting.'],
+      ['Procurement and deployment', 'Procurement, deployment and operational support aligned to mission needs.'],
+      ['Vendor vetting', 'Vendor vetting and offset structuring.'],
+      ['Lifecycle support', 'Contract structuring and lifecycle support.'],
+      ['C4ISR integration', 'Command, control, communications and intelligence architecture linked to quick-reaction logistics.'],
       ['Unmanned systems and mobility', 'Specialised platforms through PrimeTEK Multi Biz Solutions.'],
-      ['Sustainment', 'Maintenance, spares and planned replacement.'],
     ],
     outputs: ['A clear statement of requirement', 'An options comparison', 'A deployment and support plan'],
     faq: [
@@ -258,17 +264,74 @@ const S = Object.fromEntries(services.map((s) => [s.slug, s]));
 export const service = (slug) => S[slug] ?? (() => { throw new Error('Unknown service: ' + slug); })();
 
 export const sectors = [
-  { id: 'government', name: 'Government & public sector', text: 'Public buildings, officials and records that have to stay open to citizens and closed to everyone else.', risks: ['Unauthorised access to offices and records', 'Threats to officials and events', 'Attacks on public-facing systems'], services: ['strategic-security-advisory', 'threat-risk-assessment', 'cybersecurity-digital-defence'] },
-  { id: 'military', name: 'Military & defence', text: 'Doctrine-aligned support across planning, technology, training and sustainment.', risks: ['Asymmetric and fast-changing threats', 'Gaps between equipment and training', 'Exposure of sensitive information'], services: ['defence-technology-support', 'intelligence-counterintelligence', 'training-simulation'] },
-  { id: 'law-enforcement', name: 'Law enforcement', text: 'Better information, better equipment and better-prepared officers.', risks: ['Decisions made without a full picture', 'Officer safety in the field', 'Evidence that is lost or challenged'], services: ['surveillance-smart-security', 'training-simulation', 'intelligence-counterintelligence'] },
-  { id: 'paramilitary', name: 'Paramilitary organisations', text: 'Support for services that guard borders, assets, roads and public order.', risks: ['Wide areas with limited personnel', 'Uneven training and readiness', 'Communications in remote places'], services: ['training-simulation', 'surveillance-smart-security', 'defence-technology-support'] },
-  { id: 'infrastructure', name: 'Critical infrastructure', text: 'Power, water, telecoms, transport and energy: sites where a short stoppage reaches a long way.', risks: ['Vandalism, theft and sabotage', 'Long, remote perimeters', 'Industrial systems reachable from the internet'], services: ['physical-infrastructure-protection', 'surveillance-smart-security', 'cybersecurity-digital-defence'] },
-  { id: 'corporate', name: 'Corporate organisations', text: 'Security that protects staff, premises and data without slowing the business.', risks: ['Fraud, theft and insider misuse', 'Travelling staff and executives', 'Phishing and payment scams'], services: ['threat-risk-assessment', 'cybersecurity-digital-defence', 'protective-security'] },
-  { id: 'education', name: 'Educational institutions', text: 'Campuses that are welcoming by design, with pupils and students to protect.', risks: ['Open campuses and many entry points', 'Abduction and transport risk', 'Staff who have never practised a lockdown'], services: ['emergency-disaster-response', 'physical-infrastructure-protection', 'training-simulation'] },
-  { id: 'worship', name: 'Worship centres', text: 'Large gatherings at known times, in places that must stay open to all.', risks: ['Crowd movement and evacuation', 'Volunteers with little security training', 'Attack or theft during services'], services: ['threat-risk-assessment', 'training-simulation', 'emergency-disaster-response'] },
-  { id: 'high-value', name: 'High-value facilities', text: 'Vaults, data centres, warehouses and laboratories, where one breach is enough.', risks: ['Targeted, well-planned intrusion', 'Insider knowledge', 'Loss during movement'], services: ['physical-infrastructure-protection', 'surveillance-smart-security', 'intelligence-counterintelligence'] },
-  { id: 'executives', name: 'Executives & VIPs', text: 'Protection for people whose role, profile or wealth makes them a target.', risks: ['Predictable routines', 'Exposure on roads and at events', 'Personal information online'], services: ['protective-security', 'threat-risk-assessment', 'cybersecurity-digital-defence'] },
-  { id: 'communities', name: 'Communities', text: 'Estates, towns and local groups working out how to look after each other.', risks: ['Slow or unclear response', 'No shared way to report concerns', 'Flood, fire and local unrest'], services: ['emergency-disaster-response', 'training-simulation', 'strategic-security-advisory'] },
+  { id: 'government', name: 'Government & public sector', text: 'Discreet, enterprise-grade monitoring and access control for high-profile public buildings, data centres and VIP-only zones.', risks: ['Unauthorised access to offices and records', 'Threats to officials and events', 'Attacks on public-facing systems'], services: ['strategic-security-advisory', 'threat-risk-assessment', 'cybersecurity-digital-defence'] },
+  { id: 'military', name: 'Military & defence', text: 'Multi-domain, doctrine-aligned support across land, sea, air and cyberspace, built for modern and asymmetric threats.', risks: ['Asymmetric and fast-changing threats', 'Gaps between equipment and training', 'Exposure of sensitive information'], services: ['defence-technology-support', 'intelligence-counterintelligence', 'training-simulation'],
+    detail: [
+      ['Joint doctrine and training', 'COIN instruction and combat labs led by veteran instructors, so units train against realistic scenarios before they meet them.'],
+      ['C4ISR integration', 'Command, control, communications and intelligence architecture linked to quick-reaction logistics, so information and resources reach the right place in time.'],
+      ['Airlift and force protection', 'Tactical airlift planning, force protection measures and logistics compliance that keep operations moving and personnel safe.'],
+      ['Defence technology support', 'Needs assessment, technical specifications, vendor vetting and lifecycle support for equipment matched to mission requirements.'],
+      ['Secure bases', 'Secure armouries, barracks, base perimeters and operations centres, with encrypted surveillance, access logs and AI incident replay for after-action reviews.'],
+    ] },
+  { id: 'law-enforcement', name: 'Law enforcement', text: 'Better information, better equipment and better-prepared officers.', risks: ['Decisions made without a full picture', 'Officer safety in the field', 'Evidence that is lost or challenged'], services: ['surveillance-smart-security', 'training-simulation', 'intelligence-counterintelligence'],
+    detail: [
+      ['Policing modernisation', 'Bespoke equipment, systems and process upgrades that bring forces up to 21st-century standards while respecting local realities.'],
+      ['Tactical, command and community training', 'Practical programmes for frontline officers and commanders, from tactical response to community policing, built around real operating conditions.'],
+      ['Surveillance and digital evidence', 'Integrated surveillance and tracking tools linked to secure digital evidence chains, so what is collected holds up in investigation and court.'],
+      ['De-escalation and community dialogue', 'Frameworks that help officers defuse tension and keep communities on side, because public trust is part of public safety.'],
+      ['Cross-agency coordination', 'Shared procedures and communication links that let police and partner agencies act as one team.'],
+    ] },
+  { id: 'paramilitary', name: 'Paramilitary & emergency services', text: 'Equipment, training and systems designed for the NSCDC, the fire service and correctional facilities, each with its own mandate.', risks: ['Wide areas with limited personnel', 'Uneven training and readiness', 'Communications in remote places'], services: ['training-simulation', 'surveillance-smart-security', 'defence-technology-support'],
+    detail: [
+      ['First responder readiness', 'Incident Command System (ICS) modules and field kits that give paramedical and rescue teams a clear structure and the right supplies from the first minutes.'],
+      ['Smart patrol and surveillance', 'UAV-assisted patrols, AI-driven access control and thermal surveillance grids that extend coverage across large or hard-to-reach sites.'],
+    ] },
+  { id: 'infrastructure', name: 'Critical infrastructure', text: 'Power, water, telecoms, transport and energy: sites where a short stoppage reaches a long way.', risks: ['Vandalism, theft and sabotage', 'Long, remote perimeters', 'Industrial systems reachable from the internet'], services: ['physical-infrastructure-protection', 'surveillance-smart-security', 'cybersecurity-digital-defence'],
+    detail: [
+      ['Layered defence', 'Overlapping physical and digital protection for energy grids, telecoms and transport corridors, so no single failure exposes the whole system.'],
+      ['Gap analysis', 'Terrain, GIS mapping and behavioural patterns combined to show where a site is most exposed and what to fix first.'],
+      ['Perimeter and cyber-physical protection', 'Pressure-sensitive fencing, UAV patrols and SCADA-safe cyber modules that protect plant and control systems without disrupting operations.'],
+    ] },
+  { id: 'corporate', name: 'Corporate organisations', text: 'Security that protects staff, premises and data without slowing the business.', risks: ['Fraud, theft and insider misuse', 'Travelling staff and executives', 'Phishing and payment scams'], services: ['threat-risk-assessment', 'cybersecurity-digital-defence', 'protective-security'],
+    detail: [
+      ['Banks and financial institutions', 'Layered access control, surveillance and incident escalation for branches, cash-handling areas and data environments.'],
+      ['Commercial spaces', 'Cost-effective, plug-and-play systems with 24/7 support and mobile alerts for retail shops and SMEs.'],
+    ] },
+  { id: 'education', name: 'Educational institutions', text: 'Security infrastructure alone is not enough. School safety is achieved when everyone, from teachers to students, is trained, equipped and empowered to prevent, respond to and recover from threats.', risks: ['Open campuses and many entry points', 'Abduction and transport risk', 'Staff who have never practised a lockdown'], services: ['emergency-disaster-response', 'physical-infrastructure-protection', 'training-simulation'],
+    detail: [
+      ['Safe school systems', 'Monitored gates, classroom video systems and panic alerts, integrated with local police dispatch.'],
+      ['Behavioural threat assessment', 'For staff: identifying early warning signs in students or visitors, and stepping in early.'],
+      ['Crisis management and evacuation', 'For staff: step-by-step training on lockdowns, fire drills, abduction scenarios and armed intrusion.'],
+      ['Psychosocial first aid', 'For staff: trauma-sensitive support that helps children cope after an incident.'],
+      ['Safe classroom practices', 'For staff: structuring lessons and physical spaces to reduce vulnerabilities and improve escape readiness.'],
+      ['Communication and command', 'For staff: emergency communication tools, reporting chains and first response with civil defence units.'],
+      ['Age-appropriate safety awareness', 'For students: personal safety, recognising danger and responding without panic.'],
+      ['Anti-bullying and digital security', 'For students: cyberbullying, digital privacy and responsible technology use.'],
+      ['First aid and peer support', 'For students: empathy-driven support, bleeding control and alert systems, matched to their roles.'],
+      ['Emergency drills', 'For students: alarm systems, safe zones and what is expected of them in a drill or a real emergency.'],
+    ] },
+  { id: 'worship', name: 'Worship centres', text: 'Protection that preserves dignity, faith and communal confidence, rooted in respect for religious decorum.', risks: ['Crowd movement and evacuation', 'Volunteers with little security training', 'Attack or theft during services'], services: ['threat-risk-assessment', 'training-simulation', 'emergency-disaster-response'],
+    detail: [
+      ['Infrastructure and surveillance', 'AI-enabled CCTV with discreet placement, biometric access gates and controlled entry zones, and panic alarms integrated with local enforcement units.'],
+      ['Vehicles and outdoor events', 'Vehicle screening, anti-ram bollards, and drone surveillance for outdoor crusades and large religious events.'],
+      ['Clergy and leadership training', 'Security consciousness, evacuation planning, crowd risk management and how to handle threat disclosures.'],
+      ['Volunteers and ushers', 'Access control, search protocols, suspicious behaviour detection and first responder communication.'],
+      ['Congregation-wide drills', 'Age-appropriate emergency drills, shelter-in-place training and mass casualty preparedness.'],
+      ['Risk assessment and advisory', 'Site-specific vulnerability audits and threat profiling, inter-agency liaison, and advice on countering religious extremism and crisis communication.'],
+    ] },
+  { id: 'high-value', name: 'High-value facilities', text: 'Vaults, data centres, warehouses and laboratories, where one breach is enough.', risks: ['Targeted, well-planned intrusion', 'Insider knowledge', 'Loss during movement'], services: ['physical-infrastructure-protection', 'surveillance-smart-security', 'intelligence-counterintelligence'],
+    detail: [
+      ['Classified and critical premises', 'Military-grade access protocols, covert surveillance tools and cyber-physical integration for air-gapped environments.'],
+    ] },
+  { id: 'executives', name: 'Executives & VIPs', text: 'Protection for people whose role, profile or wealth makes them a target.', risks: ['Predictable routines', 'Exposure on roads and at events', 'Personal information online'], services: ['protective-security', 'threat-risk-assessment', 'cybersecurity-digital-defence'],
+    detail: [
+      ['Protective intelligence', 'Anticipatory threat feeds, digital exposure alerts and anomaly detection.'],
+      ['Escort and protocol', 'Protocol-trained escort teams, diplomatic protocol mastery and media shielding for high-profile principals.'],
+    ] },
+  { id: 'communities', name: 'Communities', text: 'Estates, towns and local groups working out how to look after each other.', risks: ['Slow or unclear response', 'No shared way to report concerns', 'Flood, fire and local unrest'], services: ['emergency-disaster-response', 'training-simulation', 'strategic-security-advisory'],
+    detail: [
+      ['Gated estates and residential areas', 'Peace of mind for residents, with vehicle tracking, face-tagged entry logs, smart visitor management and centralised mobile monitoring.'],
+    ] },
 ];
 
 // Exposure check. `order` breaks ties: lower numbers are raised first.
@@ -290,4 +353,27 @@ export const standards = [
   ['Data security', 'Client information handled and protected with care, from first call to final report.'],
   ['Disciplined systems', 'Technology administered to rigorous standards, by people who know how to run it.'],
   ['Operational integrity', 'Work carried out as it was planned and briefed.'],
+];
+
+// From the company profile.
+export const why = [
+  ['Intelligence-led', 'Threat understanding sits at the centre of effective security planning.'],
+  ['Technology-enabled', 'Modern technologies enhance awareness, protection and response.'],
+  ['Solutions-focused', 'We develop solutions around each client’s requirements and reality.'],
+  ['Capability-driven', 'We build stronger operational capability, not isolated measures.'],
+  ['Future-oriented', 'We explore approaches and capabilities that address emerging threats.'],
+  ['Integrated', 'Consulting, intelligence, technology, training and protection work as one framework.'],
+];
+
+export const guides = [
+  ['Intelligence', 'We lock on to the threat early. Understanding the environment comes first, so every decision that follows is made with the facts already in hand.'],
+  ['Precision', 'Clean lines, no hesitation. Every assessment, system and action is specified once, built to standard and held to it, even under pressure.'],
+  ['Protection', 'Protection is pursuit, not a wall that waits to be tested. We position ahead of the threat so we can meet it before it arrives.'],
+];
+
+export const research = [
+  ['Applied defence innovation', 'We translate strategic gaps and field realities into solutions, from ruggedised surveillance systems and modular command posts to custom riot-control gear and unmanned reconnaissance tools.'],
+  ['Human-centric systems design', 'We understand the operational nuances of uniformed services, and develop solutions that are intuitive, field-adapted and mission-ready: tactical wearables, mobile command kits and rapid deployment shelters.'],
+  ['Local intelligence, indigenous response', 'Our R&amp;D draws on local terrain, behavioural patterns, insurgency trends and logistics bottlenecks, so that every innovation is fit for purpose and culturally aware.'],
+  ['Collaborative prototyping', 'A barricade that folds in 3 seconds, a drone that survives tropical dust storms, a training platform that simulates an active battlefield: we turn raw ideas into field-proven outcomes.'],
 ];

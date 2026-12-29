@@ -8,7 +8,7 @@ export const esc = (s) => String(s).replace(/&(?!\w+;)/g, '&amp;').replace(/</g,
 export const photo = (name, { sizes = '100vw', pos = '50% 50%', eager = false, alt = '', cls = '' } = {}) => {
   const v = photos[name];
   if (!v) throw new Error('Unknown photo: ' + name);
-  const src = (w) => `assets/img/photo/${name}-${w}.webp`;
+  const src = (w) => `assets/img/${name.startsWith('cut/') ? '' : 'photo/'}${name}-${w}.webp`;
   const [w, h] = v.at(-1);
   return `<img${cls ? ` class="${cls}"` : ''} src="${src(v[Math.min(1, v.length - 1)][0])}" srcset="${v.map(([x]) => `${src(x)} ${x}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" style="object-position:${pos}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 };
@@ -70,7 +70,7 @@ const closing = (c = {}) => `
     <svg class="closing-mark" viewBox="0 0 2186 2442" aria-hidden="true"><use href="assets/img/logo/mark.svg#mark"/></svg>
     <div class="wrap">
       <h2 class="display" id="closing-title">${c.title ?? 'Your security challenge is our starting point.'}</h2>
-      <p class="lead">${c.text ?? 'Tell us about your environment. We will help you identify the risks and build the right solution.'}</p>
+      <p class="lead">${c.text ?? 'Let’s understand your environment. Let’s identify the risks. Let’s build the right solution. Security is no longer optional. It must be intelligent.'}</p>
       <div class="actions">
         ${button(c.href ?? 'contact.html', c.label ?? 'Request a consultation', { kind: 'ink' })}
         ${button(`tel:${site.tel}`, site.phone, { kind: 'line', ico: 'phone' })}

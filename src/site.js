@@ -32,22 +32,21 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
   $$('a', menu).forEach((a) => a.addEventListener('click', () => menu.close()));
 }
 
-/* home poster: five views through the eagle */
+/* home poster: five lines */
 {
   const poster = $('[data-poster]');
   if (poster) {
-    const imgs = $$('.poster-window img', poster), tabs = $$('[data-view]', poster), bar = $('.ticker', poster), pause = $('[data-pause]', poster);
+    const says = $$('.says p', poster), tabs = $$('[data-view]', poster), bar = $('.ticker', poster), pause = $('[data-pause]', poster);
     let at = 0, timer = 0, paused = calm, seen = true;
     const run = () => {
       clearTimeout(timer);
       const go = !paused && seen && !document.hidden;
       bar.classList.toggle('running', go);
-      if (go) timer = setTimeout(() => show((at + 1) % imgs.length), 5000);
+      if (go) timer = setTimeout(() => show((at + 1) % says.length), 5000);
     };
     const show = (i) => {
       at = i;
-      imgs[i].loading = 'eager'; imgs[(i + 1) % imgs.length].loading = 'eager';
-      imgs.forEach((im, n) => im.classList.toggle('on', n === i));
+      says.forEach((p, n) => p.classList.toggle('on', n === i));
       tabs.forEach((t, n) => t.setAttribute('aria-pressed', n === i));
       const strip = $('.ticker-in', poster);
       if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: calm ? 'auto' : 'smooth' });
@@ -59,13 +58,6 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
     document.addEventListener('visibilitychange', run);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(poster);
     setPaused(paused);
-    if (!calm && matchMedia('(hover: hover)').matches) {
-      const win = $('.poster-window', poster);
-      poster.addEventListener('pointermove', (e) => {
-        win.style.setProperty('--px', `${(0.5 - e.clientX / innerWidth) * 2.4}%`);
-        win.style.setProperty('--py', `${(0.5 - e.clientY / innerHeight) * 2.4}%`);
-      }, { passive: true });
-    }
   }
 }
 

@@ -1,5 +1,5 @@
 // Every page of the site. Structured content comes from data.mjs.
-import { site, pillars, steps, services, sectors, questions, standards } from './data.mjs';
+import { site, pillars, steps, services, sectors, questions, standards, why, guides, research } from './data.mjs';
 import { esc, photo, icon, button, byPillar, service, PDF } from './layout.mjs';
 
 const crumbs = (list, here) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li>${list.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}<li aria-current="page">${esc(here)}</li></ol></nav>`;
@@ -32,12 +32,12 @@ const home = {
   body: `
     <section class="poster" data-poster>
       <div class="poster-mark" aria-hidden="true">
-        <div class="poster-window">${pillars.map((p, i) => photo(p.photo, { sizes: '(min-width: 900px) 60vw, 110vw', pos: p.pos, eager: i === 0, cls: i === 0 ? 'on' : '' })).join('')}</div>
+        ${photo('cut/eagle', { sizes: '(min-width: 900px) 52vw, 100vw', eager: true })}
       </div>
       <div class="wrap poster-in">
         <h1 class="display">Effective security begins with understanding the threat.</h1>
         <div class="poster-foot">
-          <p class="lead">PrimeTEK Safety &amp; Security Consultants helps organisations, institutions and communities anticipate threats, manage risk and respond well.</p>
+          <div class="says">${pillars.map((p, i) => `<p class="lead${i === 0 ? ' on' : ''}">${p.text}</p>`).join('')}</div>
           <div class="actions">${button('contact.html', 'Request a consultation', { kind: 'ink' })}${button('exposure-check.html', 'Check your exposure', { kind: 'line' })}</div>
         </div>
       </div>
@@ -51,9 +51,12 @@ const home = {
 
     <section class="band ink statement">
       <div class="wrap">
-        <p class="display-2">Security goes beyond guards, equipment or isolated measures. We bring together people, intelligence, technology, processes and preparedness.</p>
+        <h2 class="display-2">Threats are faster, smarter and more unconventional than ever.</h2>
         <div class="statement-foot">
-          <p class="lead">We have worked from Abuja since ${site.since}, with public institutions, companies and communities that need to understand their risks and act on them.</p>
+          <div class="prose">
+            <p class="lead">PrimeTEK is built on proactive deterrence and systems-driven security: a strategic force multiplier for an era of dynamic, asymmetric threats.</p>
+            <p class="lead">We help organisations, institutions and communities anticipate threats, manage risk and build stronger, more resilient security environments. That work rests on ${new Date().getFullYear() - site.since} years of defence expertise, across ${sectors.length} sectors and environments.</p>
+          </div>
           ${button('about.html', 'About PrimeTEK', { kind: 'line' })}
         </div>
       </div>
@@ -62,7 +65,7 @@ const home = {
     <section class="ink system" aria-labelledby="system-title">
       <div class="wrap head-row">
         <h2 class="display-2" id="system-title">Security is a system, not a single solution.</h2>
-        <p>Five parts, each stronger because of the others. Open one to see the services behind it.</p>
+        <p>Effective security requires an integrated system in which intelligence informs strategy, technology supports people, training strengthens capability and preparedness enables effective response.</p>
       </div>
       <div class="blades" data-blades>
         ${pillars.map((p, i) => `<article class="blade${i === 0 ? ' open' : ''}">
@@ -116,8 +119,8 @@ const home = {
 
     <section class="band white" aria-labelledby="standards-title">
       <div class="wrap split">
-        <h2 class="display-2" id="standards-title">The same standard on every engagement.</h2>
-        <dl class="standards">${standards.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+        <h2 class="display-2" id="standards-title">Why PrimeTEK?</h2>
+        <dl class="standards">${why.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
     </section>`,
 };
@@ -206,6 +209,7 @@ const sectorsPage = {
           <article class="sector" id="${s.id}">
             <h2 class="display-3">${esc(s.name)}</h2>
             <p class="lead">${s.text}</p>
+            ${s.detail ? `<dl class="standards">${s.detail.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''}
             <div class="sector-cols">
               <div><h3>Typical exposures</h3><ul>${s.risks.map((r) => `<li>${r}</li>`).join('')}</ul></div>
               <div><h3>Where we usually start</h3><ul class="plain-links">${s.services.map(service).map((v) => `<li><a href="${v.slug}.html">${esc(v.name)}</a></li>`).join('')}</ul></div>
@@ -225,7 +229,7 @@ const about = {
     lead: 'PrimeTEK Safety &amp; Security Consultants Ltd is a security and defence solutions company, working from Abuja since 2012.' })}
     <section class="band white">
       <div class="wrap split">
-        <h2 class="display-2">Built around intelligence and preparedness.</h2>
+        <h2 class="display-2">A security partner built around intelligence and preparedness.</h2>
         <div class="prose">
           <p>Security challenges are becoming more complex. Organisations face physical threats, cyber risks, evolving criminal activity and weaknesses in critical infrastructure, often at the same time.</p>
           <p>Our approach rests on a simple principle: effective security begins with understanding the threat. We work closely with clients to understand their environment, identify vulnerabilities and assess risk. Then we develop practical measures for their specific needs.</p>
@@ -241,8 +245,25 @@ const about = {
     </section>
     <section class="band ink">
       <div class="wrap split">
-        <div><h2 class="display-3">Our vision</h2><p class="lead">A future where organisations, institutions and communities are better prepared to understand, prevent and respond to security threats.</p></div>
-        <div><h2 class="display-3">Our mission</h2><p class="lead">To provide professional, intelligent and technology-enabled solutions that help clients protect their people, assets, information and operations.</p></div>
+        <div><h2 class="display-3">Our vision</h2><p class="lead"><strong>A safer, more secure and resilient future.</strong></p><p class="lead">We envision a future where organisations, institutions and communities are better prepared to understand, prevent and respond to security threats.</p></div>
+        <div><h2 class="display-3">Our mission</h2><p class="lead"><strong>To deliver security solutions that make a difference.</strong></p><p class="lead">We provide professional, intelligent and technology-enabled solutions that help clients protect their people, assets, information and operations.</p></div>
+      </div>
+    </section>
+    <section class="band white">
+      <div class="wrap split">
+        <h2 class="display-2">What guides everything we do.</h2>
+        <dl class="standards one">${guides.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+      </div>
+    </section>
+    <section class="band ink">
+      <div class="wrap split">
+        <div><h2 class="display-2">Top management.</h2></div>
+        <div class="prose">
+          <h3 class="display-3">Dr. Ese Okotie</h3>
+          <p class="role">Chairman/Managing Director</p>
+          <p>A seasoned entrepreneur, CEO, business consultant and security expert with decades of experience spanning civil and maritime construction, ICT, defence, energy and renewables, media, manufacturing, oil and gas, e-commerce, automotive, logistics, aviation and agriculture.</p>
+          <p>An innovative and driven leader, he served as an Executive Board Member of K3 Solar (UK) and later as Managing Director of Sales Media Evolution (D-banner Africa), United Kingdom. The company delivered pioneering services to major clients, including Walt Disney, Virgin, Chrysler Dodge, BBC and Tesco.</p>
+        </div>
       </div>
     </section>
     <section class="band white">
@@ -258,19 +279,25 @@ const about = {
       </div>
     </section>
     <section class="band ink">
-      <div class="wrap split">
-        <h2 class="display-2">Building tomorrow’s capability at home.</h2>
-        <div class="prose">
-          <p>Security threats evolve continuously, and our response has to evolve with them. We maintain a focus on research, development and innovation across security technology, surveillance and unmanned systems.</p>
-          <p>That work supports a wider aim: developing indigenous security and defence capabilities for Nigeria.</p>
-          <p>${button('defence-technology-support.html', 'Defence technology support', { kind: 'line' })}</p>
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="display-2">Research and development: the nucleus of our innovation.</h2>
+          <p>We bridge the gap between theory and theatre, between conceptual security frameworks and functional, deployable technologies. The aim is indigenous security and defence capability for Nigeria.</p>
         </div>
+        <dl class="scope two">${research.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+        <p class="after">${button('defence-technology-support.html', 'Defence technology support', { kind: 'line' })}</p>
       </div>
     </section>
     <section class="band white">
       <div class="wrap">
         <h2 class="display-2">How we work.</h2>
         ${path('path-grid')}
+      </div>
+    </section>
+    <section class="band white">
+      <div class="wrap split">
+        <h2 class="display-2">The same standard on every engagement.</h2>
+        <dl class="standards">${standards.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
     </section>`,
 };

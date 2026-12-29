@@ -52,4 +52,13 @@ for name, (src, (l, t, r, b), gamma) in PHOTOS.items():
         out = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
         out.save(OUT / f"{name}-{width}.webp", quality=72, method=6)
     print(name, im.size)
+
+# Transparent subjects (brand/cutouts) keep their own tones and are only resized.
+CUT = ROOT / "assets/img/cut"
+CUT.mkdir(parents=True, exist_ok=True)
+for path in sorted((ROOT / "brand/cutouts").glob("*.webp")):
+    im = Image.open(path).convert("RGBA")
+    manifest["cut/" + path.stem] = [[x, round(im.height * x / im.width)] for x in (520, 900, 1500)]
+    for width, height in manifest["cut/" + path.stem]:
+        im.resize((width, height), Image.LANCZOS).save(CUT / f"{path.stem}-{width}.webp", quality=72, alpha_quality=60, method=6)
 (ROOT / "src/photos.json").write_text(json.dumps(manifest, indent=1) + "\n")
