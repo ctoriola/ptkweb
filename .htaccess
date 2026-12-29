@@ -17,6 +17,11 @@
 # Browser caching. CSS/JS bundles are versioned with ?v=<hash> by tools/build.mjs,
 # so they can be cached for a year. HTML is always revalidated.
 <IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <FilesMatch "\.(css|js|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
@@ -29,6 +34,9 @@
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+# Source files are not part of the public site.
+RedirectMatch 404 ^/(src|tools|brand)(/|$)
 
 # /index.html duplicates the homepage: send it to / (the canonical URL).
 <IfModule mod_rewrite.c>
@@ -48,4 +56,5 @@ ErrorDocument 404 /404.html
   Redirect 301 /portfolio-details.html /service.html
   Redirect 301 /award.html /about.html
   Redirect 301 /testimonial.html /about.html
+  Redirect 301 /service-details.html /strategic-security-advisory.html
 </IfModule>
