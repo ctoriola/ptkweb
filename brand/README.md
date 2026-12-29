@@ -1,11 +1,11 @@
 # Brand source files
 
-Original logo files supplied by PrimeTEK. The website uses vector versions
-traced from these:
+- `primetek-logo-orange-bg.png`, `primetek-logo-white.jpg`, `primetek-mark-*.png`: logo files supplied by PrimeTEK.
+- `primetek-logo.svg`, `primetek-mark.svg`: earlier traced vectors.
+- `photos/`: original photographs. `tools/images.py` turns them into the site's black-and-white set.
 
-- `assets/img/logo/primetek-logo.svg` — wordmark (from `primetek-logo-orange-bg.png`)
-- `assets/img/logo/primetek-mark.svg` — eagle "P" mark (from `primetek-mark-black.png`)
+The site uses compact vectors traced from the supplied files: `assets/img/logo/logo.svg` and
+`assets/img/logo/mark.svg`. They take the text colour, so one file serves every background.
 
-The favicon (`/favicon.ico`), `apple-touch-icon.png`, `icon-192/512.png`,
-`primetek-logo.png` (used in search-engine structured data) and
-`primetek-avatar.webp` are rendered from those SVGs.
+Colours: orange `#EF5B00`, ink `#0F0E0D`, white. Text on orange is ink, never white (contrast 5.6:1
+against 3.4:1). Typeface: Archivo. The 12° slant comes from the stem of the eagle P.
