@@ -29,7 +29,7 @@ section{width:210mm;height:297mm;padding:17mm;position:relative;overflow:hidden;
 .sec li{display:grid;grid-template-columns:68mm 1fr;gap:6mm;padding:3.1mm 0;border-top:.8pt solid;font-size:9.4pt;line-height:1.4}.sec h3{font-size:12pt}
 .con{position:absolute;left:0;right:0;bottom:0;padding:15mm 17mm 17mm;background:#ef5b00}.con h2{margin-bottom:6mm}.con p{font-size:14pt;font-weight:650;line-height:1.45}
 .intro{font-size:12.5pt;line-height:1.5;max-width:150mm;margin-bottom:11mm}</style></head><body>
-<section class="o cover">${eagle('width:182mm;right:0;bottom:-3mm')}${logoSvg('52mm', '#0f0e0d')}<h1 style="margin-top:13mm">Effective security begins with understanding the threat.</h1><div class="foot"><p style="font-size:12pt;font-weight:700">Capability statement</p></div></section>
+<section class="o cover">${eagle('width:182mm;right:0;bottom:-3mm')}${logoSvg('52mm', '#0f0e0d')}<h1 style="margin-top:13mm">Effective security begins with understanding<br>the threat.</h1><div class="foot"><p style="font-size:12pt;font-weight:700">Capability statement</p></div></section>
 <section><h2>Security is a system, not a single solution.</h2><p class="intro">PrimeTEK Safety &amp; Security Consultants Ltd is a security and defence solutions company, working from Abuja since ${site.since}. We help organisations, institutions and communities anticipate threats, manage risk and build stronger, more resilient security.</p>
 <ul class="five">${pillars.map((p) => `<li><h3 style="font-size:14pt">${p.name} ${p.verb}.</h3><p>${p.text}</p></li>`).join('')}</ul>
 <h2 style="font-size:18pt;margin-bottom:6mm">From assessment to action</h2><ol class="steps">${steps.map(([n, t], i) => `<li><h3><span style="color:#c04a00">${i + 1}</span> ${n}</h3>${t}</li>`).join('')}</ol></section>
@@ -38,7 +38,7 @@ section{width:210mm;height:297mm;padding:17mm;position:relative;overflow:hidden;
 <div class="con"><h2>Tell us what you are protecting.</h2><p>${site.phone}<br>${site.email}<br>${site.url.replace(/^https:\/\/|\/$/g, '')}<br>${site.city}</p><svg viewBox="0 0 2186 2442" style="position:absolute;right:17mm;bottom:17mm;width:46mm"><path fill-rule="evenodd" d="${mark}"/></svg></div></section></body></html>`;
 
 const og = `<!DOCTYPE html><style>${base}body{width:1200px;height:630px;background:#ef5b00;position:relative;overflow:hidden}h1{position:absolute;left:64px;top:132px;font-size:72px;width:560px}</style>
-<div style="position:absolute;left:64px;top:56px">${logoSvg('200px', '#0f0e0d')}</div><h1>Effective security begins with understanding the threat.</h1><p style="position:absolute;left:66px;bottom:52px;font-size:25px;font-weight:600">Security and defence consultants, Abuja</p>${eagle('width:560px;right:0;bottom:-8px')}`;
+<div style="position:absolute;left:64px;top:56px">${logoSvg('200px', '#0f0e0d')}</div><h1>Effective security begins with understanding<br>the threat.</h1><p style="position:absolute;left:66px;bottom:52px;font-size:25px;font-weight:600">Security and defence consultants, Abuja</p>${eagle('width:560px;right:0;bottom:-8px')}`;
 
 const tmp = join(ROOT, '.brand-tmp.html');
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--allow-file-access-from-files'] });
