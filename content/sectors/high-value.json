@@ -1,0 +1,20 @@
+{
+  "name": "High-value facilities",
+  "text": "Vaults, data centres, warehouses and laboratories, where one breach is enough.",
+  "detail": [
+    {
+      "title": "Classified and critical premises",
+      "text": "Military-grade access protocols, covert surveillance tools and cyber-physical integration for air-gapped environments."
+    }
+  ],
+  "risks": [
+    "Targeted, well-planned intrusion",
+    "Insider knowledge",
+    "Loss during movement"
+  ],
+  "services": [
+    "physical-infrastructure-protection",
+    "surveillance-smart-security",
+    "intelligence-counterintelligence"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Educational institutions",
+  "text": "Security infrastructure alone is not enough. School safety is achieved when everyone, from teachers to students, is trained, equipped and empowered to prevent, respond to and recover from threats.",
+  "detail": [
+    {
+      "title": "Safe school systems",
+      "text": "Monitored gates, classroom video systems and panic alerts, integrated with local police dispatch."
+    },
+    {
+      "title": "Behavioural threat assessment",
+      "text": "For staff: identifying early warning signs in students or visitors, and stepping in early."
+    },
+    {
+      "title": "Crisis management and evacuation",
+      "text": "For staff: step-by-step training on lockdowns, fire drills, abduction scenarios and armed intrusion."
+    },
+    {
+      "title": "Psychosocial first aid",
+      "text": "For staff: trauma-sensitive support that helps children cope after an incident."
+    },
+    {
+      "title": "Safe classroom practices",
+      "text": "For staff: structuring lessons and physical spaces to reduce vulnerabilities and improve escape readiness."
+    },
+    {
+      "title": "Communication and command",
+      "text": "For staff: emergency communication tools, reporting chains and first response with civil defence units."
+    },
+    {
+      "title": "Age-appropriate safety awareness",
+      "text": "For students: personal safety, recognising danger and responding without panic."
+    },
+    {
+      "title": "Anti-bullying and digital security",
+      "text": "For students: cyberbullying, digital privacy and responsible technology use."
+    },
+    {
+      "title": "First aid and peer support",
+      "text": "For students: empathy-driven support, bleeding control and alert systems, matched to their roles."
+    },
+    {
+      "title": "Emergency drills",
+      "text": "For students: alarm systems, safe zones and what is expected of them in a drill or a real emergency."
+    }
+  ],
+  "risks": [
+    "Open campuses and many entry points",
+    "Abduction and transport risk",
+    "Staff who have never practised a lockdown"
+  ],
+  "services": [
+    "emergency-disaster-response",
+    "physical-infrastructure-protection",
+    "training-simulation"
+  ]
+}

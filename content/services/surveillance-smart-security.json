@@ -1,0 +1,81 @@
+{
+  "name": "Surveillance & Smart Security",
+  "pillar": "technology",
+  "photo": {
+    "name": "control-room",
+    "pos": "55% 60%"
+  },
+  "short": "See more, sooner, and act on it.",
+  "lead": "Next-generation surveillance, access control and AI that improve visibility, response speed and evidence-led awareness.",
+  "when": [
+    "You have cameras, but only look at them after something has happened",
+    "Alarms go off so often that people ignore them",
+    "Sites are spread out and nobody has a single view",
+    "You need footage and records that stand up later"
+  ],
+  "scope": [
+    {
+      "title": "CCTV and smart surveillance",
+      "text": "AI-enabled CCTV with discreet placement, and smart city integration."
+    },
+    {
+      "title": "Perimeter and patrol",
+      "text": "IoT-based perimeter security, with autonomous patrol and robotic surveillance."
+    },
+    {
+      "title": "Surveillance platforms",
+      "text": "Persistent platforms for urban and difficult terrain, with fixed and mobile units."
+    },
+    {
+      "title": "Aerial reconnaissance",
+      "text": "Unmanned aerial surveillance (UAS), aerial reconnaissance and data fusion."
+    },
+    {
+      "title": "Covert support",
+      "text": "Covert and counter-surveillance support."
+    },
+    {
+      "title": "Threat prediction",
+      "text": "Machine-learning models for behavioural threat prediction."
+    },
+    {
+      "title": "Geo-fencing and route planning",
+      "text": "Geo-fencing alerts and AI-assisted route planning for high-value assets."
+    },
+    {
+      "title": "Integrated response",
+      "text": "Automated incident escalation, integrated with law enforcement and command centres."
+    },
+    {
+      "title": "Power and connectivity",
+      "text": "Systems that keep working through outages."
+    }
+  ],
+  "outputs": [
+    "A surveillance and sensor design",
+    "Alert and response procedures",
+    "A handover your operators can use"
+  ],
+  "faq": [
+    {
+      "q": "Will it work during power cuts?",
+      "a": "It has to. Backup power and communications are part of the design from the start."
+    },
+    {
+      "q": "Do we have to replace our cameras?",
+      "a": "Not always. We check what you have first. Better placement or active monitoring often makes the biggest difference."
+    },
+    {
+      "q": "What about privacy?",
+      "a": "CCTV captures personal data, so the Nigeria Data Protection Act applies. We plan signage, access and retention along with the cameras."
+    }
+  ],
+  "related": [
+    "physical-infrastructure-protection",
+    "cybersecurity-digital-defence"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

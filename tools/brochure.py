@@ -7,6 +7,7 @@ page ranges in KEEP are copied. Check them whenever the profile changes. Images 
 download; text stays as real text. Needs pymupdf and Pillow.
 """
 import io
+import json
 import sys
 from pathlib import Path
 
@@ -77,4 +78,8 @@ folder = ROOT / "assets/img/brochure"
 folder.mkdir(parents=True, exist_ok=True)
 for w in (640, 1200):
     cover.resize((w, round(cover.height * w / cover.width)), Image.LANCZOS).save(folder / f"cover-{w}.webp", quality=78, method=6)
+info = ROOT / "content/documents/brochure.json"
+data = json.loads(info.read_text())
+data["bytes"] = OUT.stat().st_size
+info.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 print(f"{OUT.name}: {len(doc)} pages, {OUT.stat().st_size / 1e6:.1f} MB")

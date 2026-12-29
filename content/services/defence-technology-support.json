@@ -1,0 +1,65 @@
+{
+  "name": "Defence Technology Support",
+  "pillar": "innovation",
+  "photo": {
+    "name": "optics",
+    "pos": "50% 40%"
+  },
+  "short": "Equipment and systems aligned to the mission.",
+  "lead": "Procurement, deployment and operational support for defence and security equipment, matched to the mission.",
+  "when": [
+    "You need equipment specified by need, not by catalogue",
+    "Existing equipment is idle for lack of training, parts or support",
+    "You are considering unmanned or surveillance platforms",
+    "You want indigenous capability in the solution"
+  ],
+  "scope": [
+    {
+      "title": "Needs assessment",
+      "text": "Needs assessment and technical specification drafting."
+    },
+    {
+      "title": "Procurement and deployment",
+      "text": "Procurement, deployment and operational support aligned to mission needs."
+    },
+    {
+      "title": "Vendor vetting",
+      "text": "Vendor vetting and offset structuring."
+    },
+    {
+      "title": "Lifecycle support",
+      "text": "Contract structuring and lifecycle support."
+    },
+    {
+      "title": "C4ISR integration",
+      "text": "Command, control, communications and intelligence architecture linked to quick-reaction logistics."
+    },
+    {
+      "title": "Unmanned systems and mobility",
+      "text": "Specialised platforms, specified for the task and supported in use."
+    }
+  ],
+  "outputs": [
+    "A clear statement of requirement",
+    "An options comparison",
+    "A deployment and support plan"
+  ],
+  "faq": [
+    {
+      "q": "Who can you supply?",
+      "a": "Regulated equipment goes only to lawful, authorised users with the required approvals in place, such as an End User Certificate."
+    },
+    {
+      "q": "Can you support equipment we already own?",
+      "a": "Tell us what you have. Training, maintenance planning and integration are often better value than replacement."
+    }
+  ],
+  "related": [
+    "surveillance-smart-security",
+    "training-simulation"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

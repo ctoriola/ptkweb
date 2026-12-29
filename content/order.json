@@ -1,0 +1,27 @@
+{
+  "services": [
+    "strategic-security-advisory",
+    "threat-risk-assessment",
+    "intelligence-counterintelligence",
+    "protective-security",
+    "physical-infrastructure-protection",
+    "surveillance-smart-security",
+    "cybersecurity-digital-defence",
+    "training-simulation",
+    "emergency-disaster-response",
+    "defence-technology-support"
+  ],
+  "sectors": [
+    "government",
+    "military",
+    "law-enforcement",
+    "paramilitary",
+    "infrastructure",
+    "corporate",
+    "education",
+    "worship",
+    "high-value",
+    "executives",
+    "communities"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Analyst",
+  "name": "analyst",
+  "sizes": [
+    [
+      640,
+      427
+    ],
+    [
+      1024,
+      683
+    ],
+    [
+      1600,
+      1067
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Military & defence",
+  "text": "Multi-domain, doctrine-aligned support across land, sea, air and cyberspace, built for modern and asymmetric threats.",
+  "detail": [
+    {
+      "title": "Joint doctrine and training",
+      "text": "COIN instruction and combat labs led by veteran instructors, so units train against realistic scenarios before they meet them."
+    },
+    {
+      "title": "C4ISR integration",
+      "text": "Command, control, communications and intelligence architecture linked to quick-reaction logistics, so information and resources reach the right place in time."
+    },
+    {
+      "title": "Airlift and force protection",
+      "text": "Tactical airlift planning, force protection measures and logistics compliance that keep operations moving and personnel safe."
+    },
+    {
+      "title": "Defence technology support",
+      "text": "Needs assessment, technical specifications, vendor vetting and lifecycle support for equipment matched to mission requirements."
+    },
+    {
+      "title": "Secure bases",
+      "text": "Secure armouries, barracks, base perimeters and operations centres, with encrypted surveillance, access logs and AI incident replay for after-action reviews."
+    }
+  ],
+  "risks": [
+    "Asymmetric and fast-changing threats",
+    "Gaps between equipment and training",
+    "Exposure of sensitive information"
+  ],
+  "services": [
+    "defence-technology-support",
+    "intelligence-counterintelligence",
+    "training-simulation"
+  ]
+}

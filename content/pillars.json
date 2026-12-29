@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "verb": "informs",
+      "text": "Threat understanding sits at the centre of every plan. We find out what you face before we recommend anything.",
+      "photo": {
+        "name": "control-room",
+        "pos": "55% 60%"
+      }
+    },
+    {
+      "id": "protection",
+      "name": "Protection",
+      "verb": "secures",
+      "text": "People, facilities and high-value assets, protected by measures that fit how you actually operate.",
+      "photo": {
+        "name": "patrol",
+        "pos": "36% 40%"
+      }
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "verb": "enables",
+      "text": "Surveillance, access control and cyber defence that give your people better sight and a faster response.",
+      "photo": {
+        "name": "analyst",
+        "pos": "38% 50%"
+      }
+    },
+    {
+      "id": "training",
+      "name": "Training",
+      "verb": "prepares",
+      "text": "Drills, simulation and emergency planning, so your team has done it before the day it matters.",
+      "photo": {
+        "name": "silhouettes",
+        "pos": "40% 60%"
+      }
+    },
+    {
+      "id": "innovation",
+      "name": "Innovation",
+      "verb": "advances",
+      "text": "Research and defence technology, including unmanned systems and indigenous manufacturing.",
+      "photo": {
+        "name": "optics",
+        "pos": "50% 40%"
+      }
+    }
+  ]
+}

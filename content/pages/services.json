@@ -1,0 +1,23 @@
+{
+  "title": "Services that work as one system.",
+  "lead": "Start with one service or combine several. Each is planned with the others in mind, so nothing works in isolation.",
+  "photo": {
+    "name": "monitors",
+    "pos": "40% 40%"
+  },
+  "headings": {
+    "when": "When to call us.",
+    "scope": "What the work covers.",
+    "outputs": "What you come away with.",
+    "faq": "Common questions."
+  },
+  "closing": {
+    "title": "Tell us what you are protecting.",
+    "text": "A short brief is enough to start. Leave out anything sensitive; we will agree a safe way to share it.",
+    "label": "Discuss this service"
+  },
+  "seo": {
+    "title": "Security & Defence Services in Nigeria | PrimeTEK SSC",
+    "description": "Ten security and defence services: advisory, risk assessment, intelligence, protective security, infrastructure protection, surveillance, cyber, training, emergency response, defence technology."
+  }
+}

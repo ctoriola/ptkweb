@@ -1,0 +1,16 @@
+{
+  "title": "Lookout",
+  "name": "lookout",
+  "sizes": [
+    [
+      640,
+      283
+    ],
+    [
+      832,
+      368
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

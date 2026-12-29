@@ -1,12 +1,14 @@
 // Renders the capability statement PDF and the social-share image from the same
-// content as the site. Run with `npm run brand` after changing src/data.mjs.
-import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
+// content as the site. Run with `npm run brand` after changing services, sectors or contact details.
+import { existsSync, readFileSync, statSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
-import { site, pillars, steps, services, sectors } from '../src/data.mjs';
+import { setContent, site, pillars, steps, services, sectors } from '../src/content.mjs';
+import { readContent } from './content-files.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+setContent(readContent(ROOT));
 const executablePath = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) => p && existsSync(p));
 if (!executablePath) throw new Error('No Chromium found. Set CHROMIUM_PATH.');
 
@@ -32,9 +34,9 @@ section{width:210mm;height:297mm;padding:17mm;position:relative;overflow:hidden;
 <section class="o cover">${eagle('width:182mm;right:0;bottom:-3mm')}${logoSvg('52mm', '#0f0e0d')}<h1 style="margin-top:13mm">Effective security begins with understanding<br>the threat.</h1><div class="foot"><p style="font-size:12pt;font-weight:700">Capability statement</p></div></section>
 <section><h2>Security is a system, not a single solution.</h2><p class="intro">PrimeTEK Safety &amp; Security Consultants Ltd is a security and defence solutions company, working from Abuja since ${site.since}. We help organisations, institutions and communities anticipate threats, manage risk and build stronger, more resilient security.</p>
 <ul class="five">${pillars.map((p) => `<li><h3 style="font-size:14pt">${p.name} ${p.verb}.</h3><p>${p.text}</p></li>`).join('')}</ul>
-<h2 style="font-size:18pt;margin-bottom:6mm">From assessment to action</h2><ol class="steps">${steps.map(([n, t], i) => `<li><h3><span style="color:#c04a00">${i + 1}</span> ${n}</h3>${t}</li>`).join('')}</ol></section>
-<section class="k"><h2>What we do</h2><div class="svc">${services.map((s) => `<div><h3>${s.name.replace('&', '&amp;')}</h3><p>${s.lead}</p><p class="cov">${s.scope.map(([t]) => t.replace('&', '&amp;')).join(' / ')}</p></div>`).join('')}</div></section>
-<section><h2>Who we work for</h2><ul class="sec">${sectors.map((s) => `<li><h3>${s.name.replace('&', '&amp;')}</h3><p>${s.text}</p></li>`).join('')}</ul>
+<h2 style="font-size:18pt;margin-bottom:6mm">From assessment to action</h2><ol class="steps">${steps.map((s, i) => `<li><h3><span style="color:#c04a00">${i + 1}</span> ${s.title}</h3>${s.text}</li>`).join('')}</ol></section>
+<section class="k"><h2>What we do</h2><div class="svc">${services.map((s) => `<div><h3>${s.name}</h3><p>${s.lead}</p><p class="cov">${s.scope.map((x) => x.title).join(' / ')}</p></div>`).join('')}</div></section>
+<section><h2>Who we work for</h2><ul class="sec">${sectors.map((s) => `<li><h3>${s.name}</h3><p>${s.text}</p></li>`).join('')}</ul>
 <div class="con"><h2>Tell us what you are protecting.</h2><p>${site.phone}<br>${site.email}<br>${site.url.replace(/^https:\/\/|\/$/g, '')}<br>${site.city}</p><svg viewBox="0 0 2186 2442" style="position:absolute;right:17mm;bottom:17mm;width:46mm"><path fill-rule="evenodd" d="${mark}"/></svg></div></section></body></html>`;
 
 const og = `<!DOCTYPE html><style>${base}body{width:1200px;height:630px;background:#ef5b00;position:relative;overflow:hidden}h1{position:absolute;left:64px;top:132px;font-size:72px;width:560px}</style>
@@ -49,5 +51,7 @@ try {
   await page.pdf({ path: join(ROOT, 'primetek-capability-statement.pdf'), preferCSSPageSize: true, printBackground: true, tagged: true });
   await open(og);
   await page.screenshot({ path: join(ROOT, 'assets/img/og/primetek.jpg'), type: 'jpeg', quality: 86 });
+  const doc = join(ROOT, 'content/documents/capability.json'), info = JSON.parse(readFileSync(doc, 'utf8'));
+  writeFileSync(doc, JSON.stringify({ ...info, bytes: statSync(join(ROOT, info.file)).size }, null, 2) + '\n');
   console.log('Wrote primetek-capability-statement.pdf and assets/img/og/primetek.jpg');
 } finally { await browser.close(); unlinkSync(tmp); }

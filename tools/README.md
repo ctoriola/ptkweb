@@ -1,40 +1,67 @@
-# Building the site
+# The PrimeTEK site and its CMS
 
-The pages in the repository root are generated. Edit `src/`, then rebuild:
+Words, photos and documents are edited at `/admin`. Layout, styling and behaviour are edited here.
 
 ```sh
 cd tools
-npm install      # first time only
-npm run build    # pages, CSS, JS, sitemap
-npm run brand    # the same, plus the PDF and the social-share image (needs Chromium)
+npm install          # first time only
+npm run dev          # site + CMS on http://localhost:8080, with a practice copy of the content
+npm run build        # builds everything into dist/
+npm test             # the CMS server: sign-in, drafts, publishing, permissions
+npm run test:admin   # the admin in a real browser (build first; needs Chromium)
+npm run brand        # redraws the capability statement PDF and the social-share image (needs Chromium)
 ```
 
-| To change… | Edit |
+| Folder | What it holds |
 | --- | --- |
-| Services, sectors, exposure-check questions, phone, email | `src/data.mjs` |
-| Page layouts and page-specific wording | `src/pages.mjs` |
-| Header, menu, footer, `<head>` | `src/layout.mjs` |
-| Look and feel | `src/site.css` |
-| Behaviour | `src/site.js` |
-| Photos | `brand/photos/` and the `PHOTOS` list in `tools/images.py` |
-| Company brochure | `tools/brochure.py` (see below) |
+| `content/` | Everything editable, one JSON file per page, service, sector, article, photo or document |
+| `src/` | Templates (`pages.mjs`, `layout.mjs`), styling (`site.css`), behaviour (`site.js`) |
+| `cms/schema.mjs` | Which fields exist and their limits. The admin's forms are drawn from this |
+| `cms/validate.mjs` | The checks used by the admin, the server and the build |
+| `cms/server/`, `api/cms.mjs` | The CMS server, one Vercel function |
+| `admin/` | The admin's screens |
+| `tests/` | Tests, with a stand-in for GitHub backed by a real git repository |
 
-**Brochure:** `python3 -I tools/brochure.py "PTK Company Profile.pdf"` copies only the public pages of
-the full profile and shrinks them for download, then run `npm run build`. The full profile also holds
-certificates, contract letters and other private papers: never upload it, and check the page ranges in
-`KEEP` whenever it changes.
+## How the CMS works
 
-**Adding a service:** add an entry to `services` in `src/data.mjs`. Its page, the menus, the
-footer, the contact form, the sitemap and the PDF all follow.
+- **Publish** makes one commit to `content/` on `main`. Vercel then rebuilds the site. If the CMS or
+  GitHub is down, the public site keeps working.
+- **Drafts, unpublished photos and accounts** are on the `cms-private` branch, encrypted with
+  `CMS_SECRET`. Don't merge, edit or delete that branch.
+- A change goes live only if the whole site still passes the checks and builds with it.
+- Text is stored as plain text and escaped when printed. Articles are stored as a document tree, not HTML.
+- Articles with a future date are released by a daily job (`crons` in `vercel.json`).
 
-**Photos:** put the original in `brand/photos/`, add a line to `PHOTOS`, run
-`python3 tools/images.py` (needs Pillow), then use its name in `src/data.mjs`. Every photo gets the
-same black-and-white treatment, so pictures from different sources sit together.
+## Settings in Vercel (Production)
+
+| Name | Value |
+| --- | --- |
+| `CMS_GITHUB_TOKEN` | Fine-grained GitHub token for this repository only, with Contents: read and write |
+| `CMS_SECRET` | At least 32 random characters. Changing or losing it makes drafts and accounts unreadable |
+| `CMS_SETUP_KEY` | At least 16 characters. Creates the first owner, once. A new value allows it once more, for an owner who is locked out |
+| `CMS_REPO`, `CMS_BRANCH` | Optional. Default `ctoriola/ptkweb` and `main` |
+
+If the repository moves to another account or name, set `CMS_REPO`.
+
+## Adding a field
+
+Add it to `cms/schema.mjs`, add a value to the matching files in `content/`, and print it in
+`src/pages.mjs`. The form, the checks and the preview follow. Values are already escaped in templates.
+
+## Brochure and photos from the command line
+
+- `python3 -I tools/brochure.py "PTK Company Profile.pdf"` copies only the public pages of the full
+  profile. That profile also holds certificates, contract letters and other private papers: never
+  upload it, and check the page ranges in `KEEP` whenever it changes.
+- `python3 tools/images.py` rebuilds the original photos from `brand/photos/` (needs Pillow). Photos
+  added in the CMS are left alone.
+- The capability statement is drawn from `content/` by `npm run brand`. It doesn't change by itself
+  when services are edited in the CMS: run it again, or upload a new PDF under Documents.
 
 ## Making the contact form send by itself
 
 By default the form opens the visitor's email app with the message filled in, and shows a copy of it.
-To have it send directly, set `formEndpoint` in `src/data.mjs` to a URL that accepts a JSON POST
+To have it send directly, set `formEndpoint` in `src/config.mjs` to a URL that accepts a JSON POST
 (an n8n, Make or Zapier webhook, Formspree, or your own script), and add that address to
 `connect-src` in `.htaccess`, `_headers` and `vercel.json`. The endpoint must allow requests from the
 site's domain (CORS). Fields: `name, organisation, email, phone, service, sector, timing, message,
@@ -42,6 +69,6 @@ subject, exposureCheck`.
 
 ## Hosting
 
-Plain static files, no server code. Security headers and redirects are in `.htaccess` (Apache),
-`_headers` / `_redirects` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel): keep the three in
-step. `src/`, `tools/` and `brand/` do not need to be uploaded.
+The site and CMS run on Vercel. `dist/` also works as plain files on any other host, without the CMS.
+Headers and redirects are in `vercel.json`, `.htaccess` (Apache) and `_headers` / `_redirects`
+(Netlify, Cloudflare Pages): keep them in step.

@@ -1,0 +1,101 @@
+{
+  "title": "How exposed are you?",
+  "lead": "Ten statements about your organisation. Answer honestly; nobody else sees this. Your answers stay in your browser.",
+  "questions": [
+    {
+      "q": "We have a written list of the threats we face, and someone reviewed it in the last 12 months.",
+      "gap": "No current picture of your threats",
+      "first": "Spend an hour with three colleagues listing what could go wrong, how likely it is and what it would cost. Date it.",
+      "pillar": "intelligence",
+      "service": "threat-risk-assessment",
+      "order": 2,
+      "id": "threats"
+    },
+    {
+      "q": "One named senior person is responsible for security decisions.",
+      "gap": "Nobody clearly owns security",
+      "first": "Name one person this week, name a deputy, and tell everyone who they are.",
+      "pillar": "intelligence",
+      "service": "strategic-security-advisory",
+      "order": 7,
+      "id": "owner"
+    },
+    {
+      "q": "We can say who is on our premises right now, including visitors and contractors.",
+      "gap": "You cannot say who is on site",
+      "first": "Start one sign-in point for visitors and contractors, with time in, time out and host.",
+      "pillar": "protection",
+      "service": "physical-infrastructure-protection",
+      "order": 3,
+      "id": "access"
+    },
+    {
+      "q": "Senior or at-risk staff vary their routes and routines, and someone knows when they should arrive.",
+      "gap": "Key people are easy to predict",
+      "first": "Agree a check-in time for every significant journey, and what happens if it is missed.",
+      "pillar": "protection",
+      "service": "protective-security",
+      "order": 8,
+      "id": "travel"
+    },
+    {
+      "q": "Someone watches our cameras and alarms, and we have timed how long a response takes.",
+      "gap": "Alarms and cameras without a tested response",
+      "first": "Trigger an alarm on purpose and time how long it takes for someone to act on it.",
+      "pillar": "technology",
+      "service": "surveillance-smart-security",
+      "order": 4,
+      "id": "monitoring"
+    },
+    {
+      "q": "Important accounts need a second login step, and we have restored from a backup in the last six months.",
+      "gap": "Accounts and data are open to loss",
+      "first": "Turn on two-step login for email and banking today. Then restore one file from backup.",
+      "pillar": "technology",
+      "service": "cybersecurity-digital-defence",
+      "order": 5,
+      "id": "cyber"
+    },
+    {
+      "q": "We have a short written plan that says who to call and where people go in an emergency.",
+      "gap": "No usable emergency plan",
+      "first": "Write one page: who decides, who calls, the emergency number (112) and where people meet. Put it on the wall.",
+      "pillar": "training",
+      "service": "emergency-disaster-response",
+      "order": 1,
+      "id": "plan"
+    },
+    {
+      "q": "Our staff have practised an emergency in the last 12 months.",
+      "gap": "Your people have not practised",
+      "first": "Run a 15-minute evacuation drill this month, and write down three things to fix.",
+      "pillar": "training",
+      "service": "training-simulation",
+      "order": 6,
+      "id": "drill"
+    },
+    {
+      "q": "Our security equipment is maintained, and we know what needs replacing and when.",
+      "gap": "Equipment may fail when you need it",
+      "first": "List every camera, alarm, lock and radio with its age, and test each one.",
+      "pillar": "innovation",
+      "service": "defence-technology-support",
+      "order": 9,
+      "id": "equipment"
+    },
+    {
+      "q": "After an incident or near miss, we record it and change something.",
+      "gap": "Incidents are not turning into improvements",
+      "first": "Start a simple log: date, what happened, what you changed.",
+      "pillar": "innovation",
+      "service": "strategic-security-advisory",
+      "order": 10,
+      "id": "learning"
+    }
+  ],
+  "note": "This is a quick self-check, not a professional assessment. It shows where to look first. It can’t tell you how likely an attack is.",
+  "seo": {
+    "title": "Security Exposure Check: 10 Questions | PrimeTEK SSC",
+    "description": "Answer ten plain questions to see where your organisation is strong, where it is exposed and what to do first. Free, private and done in your browser."
+  }
+}

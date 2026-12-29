@@ -1,0 +1,20 @@
+{
+  "title": "Control room",
+  "name": "control-room",
+  "sizes": [
+    [
+      640,
+      480
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1600,
+      1200
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

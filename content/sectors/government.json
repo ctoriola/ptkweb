@@ -1,0 +1,15 @@
+{
+  "name": "Government & public sector",
+  "text": "Discreet, enterprise-grade monitoring and access control for high-profile public buildings, data centres and VIP-only zones.",
+  "detail": [],
+  "risks": [
+    "Unauthorised access to offices and records",
+    "Threats to officials and events",
+    "Attacks on public-facing systems"
+  ],
+  "services": [
+    "strategic-security-advisory",
+    "threat-risk-assessment",
+    "cybersecurity-digital-defence"
+  ]
+}

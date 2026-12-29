@@ -1,0 +1,20 @@
+{
+  "title": "Eagle",
+  "name": "cut/eagle",
+  "sizes": [
+    [
+      520,
+      452
+    ],
+    [
+      900,
+      782
+    ],
+    [
+      1500,
+      1304
+    ]
+  ],
+  "tone": "original",
+  "share": false
+}

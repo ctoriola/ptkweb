@@ -1,0 +1,28 @@
+{
+  "name": "Critical infrastructure",
+  "text": "Power, water, telecoms, transport and energy: sites where a short stoppage reaches a long way.",
+  "detail": [
+    {
+      "title": "Layered defence",
+      "text": "Overlapping physical and digital protection for energy grids, telecoms and transport corridors, so no single failure exposes the whole system."
+    },
+    {
+      "title": "Gap analysis",
+      "text": "Terrain, GIS mapping and behavioural patterns combined to show where a site is most exposed and what to fix first."
+    },
+    {
+      "title": "Perimeter and cyber-physical protection",
+      "text": "Pressure-sensitive fencing, UAV patrols and SCADA-safe cyber modules that protect plant and control systems without disrupting operations."
+    }
+  ],
+  "risks": [
+    "Vandalism, theft and sabotage",
+    "Long, remote perimeters",
+    "Industrial systems reachable from the internet"
+  ],
+  "services": [
+    "physical-infrastructure-protection",
+    "surveillance-smart-security",
+    "cybersecurity-digital-defence"
+  ]
+}

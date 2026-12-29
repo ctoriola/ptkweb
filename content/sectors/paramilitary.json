@@ -1,0 +1,24 @@
+{
+  "name": "Paramilitary & emergency services",
+  "text": "Equipment, training and systems designed for the NSCDC, the fire service and correctional facilities, each with its own mandate.",
+  "detail": [
+    {
+      "title": "First responder readiness",
+      "text": "Incident Command System (ICS) modules and field kits that give paramedical and rescue teams a clear structure and the right supplies from the first minutes."
+    },
+    {
+      "title": "Smart patrol and surveillance",
+      "text": "UAV-assisted patrols, AI-driven access control and thermal surveillance grids that extend coverage across large or hard-to-reach sites."
+    }
+  ],
+  "risks": [
+    "Wide areas with limited personnel",
+    "Uneven training and readiness",
+    "Communications in remote places"
+  ],
+  "services": [
+    "training-simulation",
+    "surveillance-smart-security",
+    "defence-technology-support"
+  ]
+}

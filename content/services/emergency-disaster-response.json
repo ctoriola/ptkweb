@@ -1,0 +1,81 @@
+{
+  "name": "Emergency & Disaster Response",
+  "pillar": "training",
+  "photo": {
+    "name": "silhouettes",
+    "pos": "50% 60%"
+  },
+  "short": "Plans, roles and drills for the worst day.",
+  "lead": "Disaster response, humanitarian support and emergency preparedness that strengthen an organisation’s ability to absorb a shock and recover.",
+  "when": [
+    "Your emergency plan is a document nobody can find",
+    "You are responsible for the safety of large groups of people",
+    "Flood, fire, unrest or evacuation is a realistic prospect",
+    "You deliver aid or services in fragile places"
+  ],
+  "scope": [
+    {
+      "title": "Crisis resilience",
+      "text": "Integrated technology and logistics for crisis resilience."
+    },
+    {
+      "title": "Early warning",
+      "text": "Early warning and disaster simulation."
+    },
+    {
+      "title": "Mobile command",
+      "text": "Mobile command and relief units."
+    },
+    {
+      "title": "Search and rescue",
+      "text": "Search and rescue (SAR) operations."
+    },
+    {
+      "title": "Post-disaster security",
+      "text": "Security and resource protection after the event."
+    },
+    {
+      "title": "First responder readiness",
+      "text": "Incident Command System (ICS) modules and field kits that give paramedical and rescue teams a clear structure and the right supplies from the first minutes."
+    },
+    {
+      "title": "Emergency planning",
+      "text": "Short, usable plans for the events you are most likely to face."
+    },
+    {
+      "title": "Evacuation and shelter",
+      "text": "Routes, muster points and people who need extra help."
+    },
+    {
+      "title": "Humanitarian support",
+      "text": "Security planning for relief work and the people who deliver it."
+    }
+  ],
+  "outputs": [
+    "Emergency plans people can follow",
+    "A tested contact and escalation chain",
+    "A drill schedule and review notes"
+  ],
+  "faq": [
+    {
+      "q": "Is this an emergency line?",
+      "a": "No. If life is in danger, call 112, Nigeria’s emergency number. We help you prepare beforehand and recover afterwards."
+    },
+    {
+      "q": "Where should we start?",
+      "a": "With people. Know who is on site, how to reach them and where they should go."
+    },
+    {
+      "q": "Do you work with schools and worship centres?",
+      "a": "Yes. Both bring many people together at predictable times, so planning and drills matter."
+    }
+  ],
+  "related": [
+    "training-simulation",
+    "strategic-security-advisory"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}

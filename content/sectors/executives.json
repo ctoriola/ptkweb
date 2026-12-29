@@ -1,0 +1,24 @@
+{
+  "name": "Executives & VIPs",
+  "text": "Protection for people whose role, profile or wealth makes them a target.",
+  "detail": [
+    {
+      "title": "Protective intelligence",
+      "text": "Anticipatory threat feeds, digital exposure alerts and anomaly detection."
+    },
+    {
+      "title": "Escort and protocol",
+      "text": "Protocol-trained escort teams, diplomatic protocol mastery and media shielding for high-profile principals."
+    }
+  ],
+  "risks": [
+    "Predictable routines",
+    "Exposure on roads and at events",
+    "Personal information online"
+  ],
+  "services": [
+    "protective-security",
+    "threat-risk-assessment",
+    "cybersecurity-digital-defence"
+  ]
+}

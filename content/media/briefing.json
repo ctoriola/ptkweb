@@ -1,0 +1,20 @@
+{
+  "title": "Briefing",
+  "name": "briefing",
+  "sizes": [
+    [
+      640,
+      421
+    ],
+    [
+      1024,
+      674
+    ],
+    [
+      1408,
+      927
+    ]
+  ],
+  "tone": "mono",
+  "share": false
+}

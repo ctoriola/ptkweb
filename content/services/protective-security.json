@@ -1,0 +1,69 @@
+{
+  "name": "Protective Security",
+  "pillar": "protection",
+  "photo": {
+    "name": "lookout",
+    "pos": "62% 50%"
+  },
+  "short": "Executive, VIP and event protection built around the principal.",
+  "lead": "Protection built around the people and assets that matter most: executive protection, VIP security and tailored protective solutions.",
+  "when": [
+    "A role, dispute or public profile has raised someone’s risk",
+    "Executives, guests or investors are travelling to unfamiliar places",
+    "You are hosting an event with prominent guests",
+    "High-value goods or documents need to move safely"
+  ],
+  "scope": [
+    {
+      "title": "Executive protection and VIP security",
+      "text": "Protective intelligence and high-efficiency executive security."
+    },
+    {
+      "title": "Anticipatory threat feeds",
+      "text": "Digital exposure alerts and anomaly detection."
+    },
+    {
+      "title": "Escort teams",
+      "text": "Protocol-trained, with counter-surveillance awareness."
+    },
+    {
+      "title": "Diplomatic protocol",
+      "text": "Protocol mastery and media shielding for high-profile principals."
+    },
+    {
+      "title": "Journey planning",
+      "text": "Routes, timings, alternatives and safe places along the way."
+    },
+    {
+      "title": "Event security",
+      "text": "Access, crowd movement, medical cover and evacuation."
+    }
+  ],
+  "outputs": [
+    "A protection plan matched to the risk",
+    "Journey and venue briefings",
+    "Clear contacts and escalation steps"
+  ],
+  "faq": [
+    {
+      "q": "Does protection have to be visible?",
+      "a": "No. Sometimes presence deters, and sometimes it draws attention. We match the approach to the risk and to the principal."
+    },
+    {
+      "q": "Can you cover a single trip or event?",
+      "a": "Yes. Tell us the dates, places and people involved. More notice means better advance work."
+    },
+    {
+      "q": "Do you advise families as well?",
+      "a": "Yes. Home, school and travel routines are often part of the same risk."
+    }
+  ],
+  "related": [
+    "threat-risk-assessment",
+    "training-simulation"
+  ],
+  "seo": {
+    "title": "",
+    "description": ""
+  }
+}
