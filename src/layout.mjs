@@ -1,5 +1,5 @@
 // The shell every page shares: <head>, header, mobile menu, closing call to action, footer.
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { site, pillars, services, service } from './data.mjs';
 
 const photos = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url), 'utf8'));
@@ -24,6 +24,21 @@ export const button = (href, label, { kind = 'solid', ico = 'arrow', attrs = '' 
   `<a class="btn btn-${kind}" href="${href}"${attrs ? ' ' + attrs : ''}><span>${label}</span>${icon[ico] ?? ''}</a>`;
 
 export const PDF = 'primetek-capability-statement.pdf';
+export const BROCHURE = 'primetek-company-brochure.pdf'; // made by tools/brochure.py
+const brochureSize = (statSync(new URL(`../${BROCHURE}`, import.meta.url)).size / 1e6).toFixed(1);
+
+export const brochure = () => `
+    <section class="band ink brochure" id="brochure" aria-labelledby="brochure-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="display-2" id="brochure-title">Take the brochure with you.</h2>
+          <p class="lead">Our services, the sectors we work in, training for schools and worship centres, and our research and development, in one document to read or share with your team.</p>
+          <div class="actions">${button(BROCHURE, 'Download the brochure', { kind: 'orange', ico: 'down', attrs: 'download' })}</div>
+          <p class="file-note">PDF, ${brochureSize} MB</p>
+        </div>
+        <img class="brochure-cover" src="assets/img/brochure/cover-640.webp" srcset="assets/img/brochure/cover-640.webp 640w, assets/img/brochure/cover-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 92vw" width="1200" height="675" alt="Cover of the PrimeTEK company profile" loading="lazy" decoding="async">
+      </div>
+    </section>`;
 const byPillar = (id) => services.filter((s) => s.pillar === id);
 
 const nav = (page) => {
@@ -99,6 +114,7 @@ const footer = () => `
             <li><a href="about.html">About</a></li>
             <li><a href="sectors.html">Sectors</a></li>
             <li><a href="exposure-check.html">Exposure check</a></li>
+            <li><a href="${BROCHURE}" download>Company brochure (PDF)</a></li>
             <li><a href="${PDF}" download>Capability statement (PDF)</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="privacy.html">Privacy</a></li>

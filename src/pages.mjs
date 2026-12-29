@@ -1,6 +1,6 @@
 // Every page of the site. Structured content comes from data.mjs.
 import { site, pillars, steps, services, sectors, questions, standards, why, guides, research } from './data.mjs';
-import { esc, photo, icon, button, byPillar, service, PDF } from './layout.mjs';
+import { esc, photo, icon, button, byPillar, service, PDF, brochure } from './layout.mjs';
 
 const crumbs = (list, here) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li>${list.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}<li aria-current="page">${esc(here)}</li></ol></nav>`;
 
@@ -122,7 +122,7 @@ const home = {
         <h2 class="display-2" id="standards-title">Why PrimeTEK?</h2>
         <dl class="standards">${why.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
-    </section>`,
+    </section>${brochure()}`,
 };
 
 /* -------------------------------------------------------------- services */
@@ -270,11 +270,11 @@ const about = {
       <div class="wrap">
         <div class="head-row">
           <h2 class="display-2">Strategy on one side, capability on the other.</h2>
-          <p>PrimeTEK is a group. Together, its companies help clients move from understanding a challenge to having the means to address it.</p>
+          <p>Advice only helps if it can be put into practice. We work out what you need, then help you put it in place.</p>
         </div>
         <div class="group">
-          <div class="group-a"><h3 class="display-3">PrimeTEK Safety &amp; Security Consultants</h3><p>The strategic foundation: advisory, intelligence, assessment, protection planning, cybersecurity, training and emergency preparedness.</p></div>
-          <div class="group-b"><h3 class="display-3">PrimeTEK Multi Biz Solutions</h3><p>Specialised security and defence technologies, equipment, mobility solutions, unmanned systems and indigenous manufacturing.</p></div>
+          <div class="group-a"><h3 class="display-3">Strategy</h3><p>Advisory, intelligence, risk assessment and protection planning. You learn what you face, what matters most and what to do first.</p></div>
+          <div class="group-b"><h3 class="display-3">Capability</h3><p>Surveillance, access control, cyber defence, defence technology and training. Your people get the systems and the skills to carry the plan out.</p></div>
         </div>
       </div>
     </section>
@@ -299,7 +299,7 @@ const about = {
         <h2 class="display-2">The same standard on every engagement.</h2>
         <dl class="standards">${standards.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       </div>
-    </section>`,
+    </section>${brochure()}`,
 };
 
 /* -------------------------------------------------------- exposure check */

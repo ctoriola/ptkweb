@@ -240,7 +240,7 @@ export const services = [
   {
     slug: 'defence-technology-support', name: 'Defence Technology Support', pillar: 'innovation', photo: 'optics', pos: '50% 40%',
     short: 'Equipment and systems aligned to the mission.',
-    lead: 'Procurement, deployment and operational support for defence and security equipment, with access to the wider PrimeTEK group.',
+    lead: 'Procurement, deployment and operational support for defence and security equipment, matched to the mission.',
     when: ['You need equipment specified by need, not by catalogue', 'Existing equipment is idle for lack of training, parts or support', 'You are considering unmanned or surveillance platforms', 'You want indigenous capability in the solution'],
     scope: [
       ['Needs assessment', 'Needs assessment and technical specification drafting.'],
@@ -248,12 +248,11 @@ export const services = [
       ['Vendor vetting', 'Vendor vetting and offset structuring.'],
       ['Lifecycle support', 'Contract structuring and lifecycle support.'],
       ['C4ISR integration', 'Command, control, communications and intelligence architecture linked to quick-reaction logistics.'],
-      ['Unmanned systems and mobility', 'Specialised platforms through PrimeTEK Multi Biz Solutions.'],
+      ['Unmanned systems and mobility', 'Specialised platforms, specified for the task and supported in use.'],
     ],
     outputs: ['A clear statement of requirement', 'An options comparison', 'A deployment and support plan'],
     faq: [
       ['Who can you supply?', 'Regulated equipment goes only to lawful, authorised users with the required approvals in place, such as an End User Certificate.'],
-      ['How does PrimeTEK Multi Biz Solutions fit in?', 'It extends our consulting into specialised technologies, equipment, mobility, unmanned systems and indigenous manufacturing.'],
       ['Can you support equipment we already own?', 'Tell us what you have. Training, maintenance planning and integration are often better value than replacement.'],
     ],
     related: ['surveillance-smart-security', 'training-simulation'],

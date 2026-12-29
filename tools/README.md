@@ -17,6 +17,12 @@ npm run brand    # the same, plus the PDF and the social-share image (needs Chro
 | Look and feel | `src/site.css` |
 | Behaviour | `src/site.js` |
 | Photos | `brand/photos/` and the `PHOTOS` list in `tools/images.py` |
+| Company brochure | `tools/brochure.py` (see below) |
+
+**Brochure:** `python3 -I tools/brochure.py "PTK Company Profile.pdf"` copies only the public pages of
+the full profile and shrinks them for download, then run `npm run build`. The full profile also holds
+certificates, contract letters and other private papers: never upload it, and check the page ranges in
+`KEEP` whenever it changes.
 
 **Adding a service:** add an entry to `services` in `src/data.mjs`. Its page, the menus, the
 footer, the contact form, the sitemap and the PDF all follow.
