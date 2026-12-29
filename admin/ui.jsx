@@ -13,7 +13,7 @@ export const IconButton = ({ n, label, ...p }) => <button type="button" class={`
 export function Dialog({ title, onClose, children, wide, side, footer }) {
   const ref = useRef(), [id] = useState(() => 'd' + Math.random().toString(36).slice(2));
   useEffect(() => { const d = ref.current; d.showModal(); return () => d.open && d.close(); }, []);
-  return <dialog ref={ref} class={`dlg${wide ? ' wide' : ''}${side ? ' side' : ''}`} aria-labelledby={id} onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); onClose?.(); }} onMouseDown={(e) => { if (e.target === ref.current) onClose?.(); }}>
+  return <dialog ref={ref} class={`dlg${wide ? ' wide' : ''}${side ? ' drawer' : ''}`} aria-labelledby={id} onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); onClose?.(); }} onMouseDown={(e) => { if (e.target === ref.current) onClose?.(); }}>
     <div class="dlg-in"><header><h2 id={id}>{title}</h2>{onClose && <IconButton n="x" label="Close" onClick={onClose} />}</header><div class="dlg-body">{children}</div>{footer && <footer>{footer}</footer>}</div>
   </dialog>;
 }
