@@ -234,7 +234,7 @@ let pupil = null; // the P, lifted off the picture so it can move; the mouse ste
       }
       next(4200 + Math.random() * 1800);
     };
-    Promise.all([base, iris, lid].map((i) => i.decode())).then(() => {
+    Promise.all([$('img', mark), base, iris, lid].map((i) => i.decode())).then(() => {
       mark.append(eye, box); pupil = { x: 0, y: 0, node: p, eye };
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) next(900); else clearTimeout(timer); }, { threshold: .5 }).observe(box);
       document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) next(900); });
