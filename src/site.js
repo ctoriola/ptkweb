@@ -203,7 +203,7 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
   }
 }
 
-/* the eagle blinks: soon after it is seen, on the first scroll, then every few seconds */
+/* the eagle blinks: soon after it is seen, on the first scroll, then every 8 to 12 seconds */
 {
   const mark = $('.poster-mark');
   if (mark && !calm && mark.animate) {
@@ -218,10 +218,10 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
         const twice = scrolled && Math.random() < .25;
         lid.animate([{ clipPath: at(-100), easing: 'ease-in' }, { clipPath: at(8), offset: .28 }, { clipPath: at(8), offset: .46, easing: 'ease-out' }, { clipPath: at(-100) }], { duration: twice ? 280 : 360, iterations: twice ? 2 : 1 });
       }
-      timer = setTimeout(blink, 2400 + Math.random() * 2200);
+      timer = setTimeout(blink, 8000 + Math.random() * 4000);
     };
     const soon = (ms) => { clearTimeout(timer); timer = setTimeout(blink, ms); };
-    lid.decode().then(() => {
+    Promise.all([$('img', mark), lid].map((i) => i.decode())).then(() => { // never before the bird itself
       mark.append(box);
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) soon(last ? 500 : 900); else clearTimeout(timer); }, { threshold: .5 }).observe(box);
       document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) soon(700); });
@@ -282,7 +282,7 @@ if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchM
   if (eye) {
     const iris = el('img', { alt: '' });
     iris.src = 'assets/img/cut/eagle-eye.webp';
-    iris.decode().then(() => { eye.prepend(iris); mark.append(eye); pupil = { x: 0, y: 0, node: $('svg', eye) }; go(); }).catch(() => { /* the picture stays as it was */ });
+    Promise.all([$('img', mark), iris].map((i) => i.decode())).then(() => { eye.prepend(iris); mark.append(eye); pupil = { x: 0, y: 0, node: $('svg', eye) }; go(); }).catch(() => { /* the picture stays as it was */ });
   }
 
   let now = null, want = looks.rest, over = null, frame = 0, last = 0, press = 0, stale = false;

@@ -34,7 +34,7 @@ describe('admin', { concurrency: 4 }, () => {
   site('edit, see it in the preview, publish, watch it go live, then bring the old one back', async (t, { c }) => {
     const p = await open(t, c, { path: '#/edit/pages/home' }), title = p.getByLabel('Main headline'), old = await title.inputValue(); await frame(p).locator('h1').waitFor(); await title.fill('Know the threat & <b>act</b>.'); await frame(p).locator('h1', { hasText: 'Know the threat & <b>act</b>.' }).waitFor(); await p.getByText('Unsaved changes').waitFor();
     await p.keyboard.press('Control+s'); await p.getByText('Draft saved').waitFor(); assert.equal(live(t, 'pages/home').title, old); await publish(t, p); assert.equal(live(t, 'pages/home').title, 'Know the threat & <b>act</b>.'); await p.getByText('Same as the live site').waitFor(); await p.getByText('The site is updating').waitFor(); t.setVersion(t.hub.line('rev-parse', 'main')); await p.getByText('Your changes are live').waitFor();
-    await btn(p, 'History').click(); await btn(p, 'Bring back').first().click(); assert.equal(await title.inputValue(), old); await btn(p, 'Undo').click(); assert.match(await title.inputValue(), /Know the threat/); assert.deepEqual(p.problems, []);
+    await btn(p, 'History').click(); await btn(p, 'Bring back').first().click(); await p.getByText('Brought back the version').waitFor(); assert.equal(await title.inputValue(), old); await btn(p, 'Undo').click(); assert.match(await title.inputValue(), /Know the threat/); assert.deepEqual(p.problems, []);
   });
 
   site('unfinished work can be saved but not published, and points to the problem', async (t, { c }) => {
