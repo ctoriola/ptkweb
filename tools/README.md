@@ -75,4 +75,4 @@ Headers and redirects are in `vercel.json`, `.htaccess` (Apache) and `_headers` 
 
 ## The mouse ring and the eagle's eye and blink
 
-`src/site.js` draws the ring from the logo and makes the eagle's P follow the mouse. Only people using a mouse get it. Phones, reduced motion and high contrast keep the normal cursor and picture. The blink is for everyone except people who asked for less motion, and the Pause button on the home page stops it. If the eagle picture ever changes, run `python3 tools/eye.py` to redraw the eye, and check the `.eye` and `.lid` positions in `src/site.css`.
+`src/site.js` draws the ring from the logo and makes the eagle's P follow the mouse. Only people using a mouse get those two. Phones, reduced motion and high contrast keep the normal cursor. The eagle blinks when it is first seen and on the first scroll, then focuses every few seconds. That is for everyone except people who asked for less motion, and the Pause button on the home page stops it. If the eagle picture ever changes, run `python3 tools/eye.py` to redraw the eye, and check the `.eye` and `.lid` positions in `src/site.css`.
