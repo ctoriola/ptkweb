@@ -1,5 +1,6 @@
-"""Makes the two small pictures the mouse effects need (src/site.js, "the ring" and "the eagle looks back"):
+"""Makes the small pictures behind the eagle's blink, its moving eye and the mouse ring (src/site.js):
   assets/img/cut/eagle-eye.webp   the eagle's iris with the white P lifted off, so the P can move
+  assets/img/cut/eagle-lid.webp   the closed eyelid, for the blink
   assets/img/cursor/*.png         the dot, at 1x and 2x
 Run it again only if the eagle picture changes: python3 tools/eye.py"""
 from pathlib import Path
@@ -57,3 +58,23 @@ for name, dot, line in (('dot', '#ef5b00', '#0f0e0d'), ('dot-ink', '#0f0e0d', '#
     big = Image.new('RGBA', (512, 512)); d = ImageDraw.Draw(big)
     d.ellipse([96, 96, 415, 415], fill=line); d.ellipse([128, 128, 383, 383], fill=dot)
     for w, tail in ((16, ''), (32, '@2x')): big.resize((w, w), Image.LANCZOS).save(IMG / f'cursor/{name}{tail}.png', optimize=True)
+
+# the eyelid, closed: skin from beside the eye, bent over the eyeball, cut to the shape of the opening
+LX, LY, L = 887, 435, 340
+full = eagle[LY:LY + L, LX:LX + L]
+gap = nd.binary_opening(full[..., 0] - full[..., 1:].max(2) > 13, iterations=2)
+gap[BOX[1] - LY:BOX[3] - LY, BOX[0] - LX:BOX[2] - LX] |= mark
+gap = nd.binary_fill_holes(nd.binary_closing(gap, iterations=9)); lab, n = nd.label(gap)
+gap = lab == 1 + int(np.argmax(nd.sum(gap, lab, range(1, n + 1))))
+gap = nd.gaussian_filter(nd.binary_dilation(gap, iterations=4).astype(float), 3) > .5
+skin = np.asarray(Image.open(IMG / 'cut/eagle-1500.webp').convert('L').crop((640, 470, 860, 690))).astype(float)
+yy, xx = np.mgrid[:L, :L]; u, v = (xx - (CX - LX)) / 150, (yy - (CY - LY)) / 150
+ball = np.clip(1 - u ** 2 * .75 - v ** 2 * .75, 0, 1)
+sx = 78 + u * (56 + 14 * u ** 2); sy = 110 + (v - .28 * (1 - u ** 2)) * 78     # rows of scales sag like a lid
+lid = nd.map_coordinates(skin, [sy.clip(0, 219), sx.clip(0, 219)], order=3).clip(0, 255)
+lid = 14 + (lid / 255) ** .8 * 235 * (.25 + .75 * ball) * np.clip((v + 1.05) / .7, .25, 1)   # shaded by the brow
+seam = v - (.34 + .3 * (1 - np.clip(u, -1, 1) ** 2))                            # where the lids meet
+lid = lid * (1 - .92 * np.exp(-(seam / .035) ** 2)) + 105 * np.exp(-((seam + .075) / .03) ** 2) * ball
+for k in (.62, .95): lid *= 1 - .45 * np.exp(-((seam + k) / .03) ** 2)          # two folds above
+a = nd.gaussian_filter(gap.astype(float), 1.6) * 255
+Image.fromarray(np.dstack([lid * 1.0, lid * .985, lid * .97, a]).clip(0, 255).astype('uint8'), 'RGBA').save(IMG / 'cut/eagle-lid.webp', quality=84, method=6)

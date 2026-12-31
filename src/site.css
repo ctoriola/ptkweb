@@ -336,6 +336,7 @@ html.aim.aim input:is([type=radio], [type=checkbox], [type=submit]) { cursor: in
 .eye { position: absolute; left: 60.4667%; top: 34.8926%; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
 .poster-mark .eye img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .eye svg { position: absolute; left: 24.4%; top: 20.4%; width: 47.2%; height: 53%; fill: #f0eeed; }
+.lid { position: absolute; z-index: 1; left: 59.1333%; top: 33.3589%; width: 22.6667%; aspect-ratio: 1; } .lid img { display: block; clip-path: ellipse(85% 100% at 50% -100%); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } @view-transition { navigation: none; } }
 @media print { .ring, .header, .footer, .closing, .actions, .skip, .check-intro .lead { display: none !important; } .check, body { background: #fff !important; color: #000; min-height: 0; } .priorities li { background: none; color: #000; border-top: 2px solid; padding: 14px 0; break-inside: avoid; } .priorities a { color: #000; } .blade-chart i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .result > * + * { margin-top: 22px; } }
