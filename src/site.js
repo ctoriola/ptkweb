@@ -54,7 +54,7 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
     };
     const setPaused = (p) => { paused = p; pause.setAttribute('aria-pressed', p); pause.firstChild.textContent = p ? 'Play' : 'Pause'; run(); };
     tabs.forEach((t, i) => t.addEventListener('click', () => { setPaused(true); show(i); }));
-    pause.addEventListener('click', () => setPaused(!paused));
+    pause.addEventListener('click', () => { setPaused(!paused); poster.toggleAttribute('data-still', paused); }); // the eagle stops blinking too
     document.addEventListener('visibilitychange', run);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(poster);
     setPaused(paused);
@@ -200,6 +200,37 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
       catch { getSelection().selectAllChildren(pre); label.textContent = 'Selected. Now copy it'; }
       setTimeout(() => { label.textContent = 'Copy message'; }, 2500);
     });
+  }
+}
+
+/* the eagle blinks: soon after it is seen, on the first scroll, then every few seconds */
+{
+  const mark = $('.poster-mark');
+  if (mark && !calm && mark.animate) {
+    const lid = el('img', { alt: '', src: 'assets/img/cut/eagle-lid.webp' }), box = el('span', { className: 'lid' }, lid); // the box is what gets watched: a clipped picture counts as out of sight
+    const at = (y) => `ellipse(85% 100% at 50% ${y}%)`; // the lid's lower edge is curved
+    let timer = 0, seen = false, last = 0, scrolled = false;
+    const blink = () => {
+      clearTimeout(timer);
+      if (!seen || document.hidden) return;
+      if (!mark.parentNode.hasAttribute('data-still')) {
+        last = performance.now();
+        const twice = scrolled && Math.random() < .25;
+        lid.animate([{ clipPath: at(-100), easing: 'ease-in' }, { clipPath: at(8), offset: .28 }, { clipPath: at(8), offset: .46, easing: 'ease-out' }, { clipPath: at(-100) }], { duration: twice ? 280 : 360, iterations: twice ? 2 : 1 });
+      }
+      timer = setTimeout(blink, 2400 + Math.random() * 2200);
+    };
+    const soon = (ms) => { clearTimeout(timer); timer = setTimeout(blink, ms); };
+    lid.decode().then(() => {
+      mark.append(box);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) soon(last ? 500 : 900); else clearTimeout(timer); }, { threshold: .5 }).observe(box);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) soon(700); });
+      addEventListener('scroll', function first() {
+        if (!seen) return;
+        scrolled = true; removeEventListener('scroll', first);
+        if (performance.now() - last > 450) blink();
+      }, { passive: true });
+    }).catch(() => { /* no lid, no blink */ });
   }
 }
 
