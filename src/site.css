@@ -335,7 +335,6 @@ html.aim.aim input:is([type=radio], [type=checkbox], [type=submit]) { cursor: in
 /* the eagle's eye, in percent of the picture (tools/eye.py) */
 .eye { position: absolute; left: 60.4667%; top: 34.8926%; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
 .poster-mark .eye img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.eye .iris { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 80%); mask-image: radial-gradient(closest-side, #000 50%, transparent 80%); } /* only the middle moves when it focuses */
 .eye svg { position: absolute; left: 24.4%; top: 20.4%; width: 47.2%; height: 53%; fill: #f0eeed; }
 .lid { position: absolute; z-index: 1; left: 59.1333%; top: 33.3589%; width: 22.6667%; aspect-ratio: 1; } .lid img { display: block; clip-path: ellipse(85% 100% at 50% -100%); }
 

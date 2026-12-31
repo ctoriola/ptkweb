@@ -54,7 +54,7 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
     };
     const setPaused = (p) => { paused = p; pause.setAttribute('aria-pressed', p); pause.firstChild.textContent = p ? 'Play' : 'Pause'; run(); };
     tabs.forEach((t, i) => t.addEventListener('click', () => { setPaused(true); show(i); }));
-    pause.addEventListener('click', () => { setPaused(!paused); poster.toggleAttribute('data-still', paused); }); // the eagle rests too
+    pause.addEventListener('click', () => { setPaused(!paused); poster.toggleAttribute('data-still', paused); }); // the eagle stops blinking too
     document.addEventListener('visibilitychange', run);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(poster);
     setPaused(paused);
@@ -203,47 +203,34 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
   }
 }
 
-/* the eagle: blinks once when it is seen and once on the first scroll. After that it never shuts its
-   eye; every few seconds it focuses, the iris closing in on the white P like a lens. */
-let pupil = null; // the P, lifted off the picture so it can move; the mouse steers it below
+/* the eagle blinks: soon after it is seen, on the first scroll, then every 8 to 12 seconds */
 {
   const mark = $('.poster-mark');
   if (mark && !calm && mark.animate) {
-    const pic = (name) => el('img', { alt: '', src: `assets/img/cut/${name}.webp` });
-    const base = pic('eagle-eye'), iris = pic('eagle-eye'), lid = pic('eagle-lid');
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    p.setAttribute('viewBox', '0 0 2186 2442'); p.innerHTML = '<use href="assets/img/logo/mark.svg#mark"/>';
-    const eye = el('span', { className: 'eye' }, base, el('span', { className: 'iris' }, iris), p), box = el('span', { className: 'lid' }, lid); // the box is what gets watched: a clipped picture counts as out of sight
+    const lid = el('img', { alt: '', src: 'assets/img/cut/eagle-lid.webp' }), box = el('span', { className: 'lid' }, lid); // the box is what gets watched: a clipped picture counts as out of sight
     const at = (y) => `ellipse(85% 100% at 50% ${y}%)`; // the lid's lower edge is curved
-    let timer = 0, seen = false, last = 0, met = false;
-    const still = () => !seen || document.hidden || mark.parentNode.hasAttribute('data-still');
-    const next = (ms) => { clearTimeout(timer); timer = setTimeout(met ? focus : blink, ms); };
+    let timer = 0, seen = false, last = 0, scrolled = false;
     const blink = () => {
-      if (!still()) {
-        met = true; last = performance.now();
-        lid.animate([{ clipPath: at(-100), easing: 'ease-in' }, { clipPath: at(8), offset: .28 }, { clipPath: at(8), offset: .46, easing: 'ease-out' }, { clipPath: at(-100) }], 360);
+      clearTimeout(timer);
+      if (!seen || document.hidden) return;
+      if (!mark.parentNode.hasAttribute('data-still')) {
+        last = performance.now();
+        const twice = scrolled && Math.random() < .25;
+        lid.animate([{ clipPath: at(-100), easing: 'ease-in' }, { clipPath: at(8), offset: .28 }, { clipPath: at(8), offset: .46, easing: 'ease-out' }, { clipPath: at(-100) }], { duration: twice ? 280 : 360, iterations: twice ? 2 : 1 });
       }
-      next(1500);
+      timer = setTimeout(blink, 8000 + Math.random() * 4000);
     };
-    const focus = () => {
-      if (!still()) {
-        // in quickly, a touch too far, settle, hold, then let go
-        const lens = (from, over, to) => [{ ...from, easing: 'cubic-bezier(.5, 0, .2, 1)' }, { ...over, offset: .16, easing: 'ease-in-out' }, { ...to, offset: .26 }, { ...to, offset: .7, easing: 'ease-in-out' }, from];
-        p.animate(lens({ scale: 1 }, { scale: .78 }, { scale: .83 }), 1900);
-        iris.animate(lens({ scale: 1, filter: 'brightness(1)' }, { scale: 1.2, filter: 'brightness(1.4)' }, { scale: 1.15, filter: 'brightness(1.28)' }), 1900);
-      }
-      next(4200 + Math.random() * 1800);
-    };
-    Promise.all([$('img', mark), base, iris, lid].map((i) => i.decode())).then(() => {
-      mark.append(eye, box); pupil = { x: 0, y: 0, node: p, eye };
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) next(900); else clearTimeout(timer); }, { threshold: .5 }).observe(box);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) next(900); });
+    const soon = (ms) => { clearTimeout(timer); timer = setTimeout(blink, ms); };
+    Promise.all([$('img', mark), lid].map((i) => i.decode())).then(() => { // never before the bird itself
+      mark.append(box);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) soon(last ? 500 : 900); else clearTimeout(timer); }, { threshold: .5 }).observe(box);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) soon(700); });
       addEventListener('scroll', function first() {
         if (!seen) return;
-        removeEventListener('scroll', first);
-        if (performance.now() - last > 450) { [p, iris].forEach((n) => n.getAnimations().forEach((a) => a.cancel())); blink(); }
+        scrolled = true; removeEventListener('scroll', first);
+        if (performance.now() - last > 450) blink();
       }, { passive: true });
-    }).catch(() => { /* the picture stays as it was */ });
+    }).catch(() => { /* no lid, no blink */ });
   }
 }
 
@@ -289,6 +276,15 @@ if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchM
     return link ? (pictured ? looks.photoLink : looks.link) : n.tagName === 'IMG' && !lit ? looks.photo : looks.rest;
   };
 
+  // The eagle: its white P is lifted off the picture so it can move like a pupil.
+  const mark = $('.poster-mark'), eye = mark && el('span', { className: 'eye' }, svg('svg', { viewBox: '0 0 2186 2442' }, svg('use', { href: 'assets/img/logo/mark.svg#mark' })));
+  let pupil = null;
+  if (eye) {
+    const iris = el('img', { alt: '' });
+    iris.src = 'assets/img/cut/eagle-eye.webp';
+    Promise.all([$('img', mark), iris].map((i) => i.decode())).then(() => { eye.prepend(iris); mark.append(eye); pupil = { x: 0, y: 0, node: $('svg', eye) }; go(); }).catch(() => { /* the picture stays as it was */ });
+  }
+
   let now = null, want = looks.rest, over = null, frame = 0, last = 0, press = 0, stale = false;
   const step = (t) => {
     const ms = Math.max(1, Math.min(50, t - last)), k = (speed) => 1 - Math.exp(-ms / speed); // the same feel at any refresh rate
@@ -302,7 +298,7 @@ if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchM
     ring.style.transform = `translate(${now.x}px, ${now.y}px)`;
     draw(press ? { ...now, r: now.r * (1 - .28 * Math.sin(press * Math.PI)) } : now);
     if (pupil) {
-      const b = pupil.eye.getBoundingClientRect(), dx = mouse.x - (b.left + b.width / 2), dy = mouse.y - (b.top + b.height / 2), far = Math.hypot(dx, dy) || 1;
+      const b = eye.getBoundingClientRect(), dx = mouse.x - (b.left + b.width / 2), dy = mouse.y - (b.top + b.height / 2), far = Math.hypot(dx, dy) || 1;
       if (b.bottom > 0) {
         const pull = Math.min(1, far / (b.width * 1.6)); // eases to the middle as the mouse reaches the eye
         ease(pupil, 'x', dx / far * pull, 130, .002); ease(pupil, 'y', dy / far * pull, 130, .002);
