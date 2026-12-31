@@ -72,3 +72,7 @@ subject, exposureCheck`.
 The site and CMS run on Vercel. `dist/` also works as plain files on any other host, without the CMS.
 Headers and redirects are in `vercel.json`, `.htaccess` (Apache) and `_headers` / `_redirects`
 (Netlify, Cloudflare Pages): keep them in step.
+
+## The mouse ring and the eagle's eye
+
+`src/site.js` draws the ring from the logo and makes the eagle's P follow the mouse. Only people using a mouse get it. Phones, reduced motion and high contrast keep the normal cursor and picture. If the eagle picture ever changes, run `python3 tools/eye.py` to redraw the eye, and check the `.eye` position in `src/site.css`.

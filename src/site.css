@@ -325,8 +325,20 @@ legend { display: block; padding: 0; font-weight: 700; font-size: clamp(1.35rem,
 
 @media (max-width: 480px) { .btn { white-space: normal; line-height: 1.2; }  .actions .btn { flex: 1 1 100%; justify-content: space-between; } .header-end { gap: 12px; } .logo { width: 142px; } .footer-logo .logo { width: 100%; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .closing-mark { animation: drift linear both; animation-timeline: view(); } @keyframes drift { from { translate: 7vw -46%; } to { translate: -4vw -46%; } } } }
+/* the mouse: a dot (a cursor picture, so it never lags) and the logo's ring. Switched on by site.js */
+html.aim.aim, html.aim.aim *:not(input, textarea, select, option) { cursor: url(../img/cursor/dot.png) 8 8, auto; cursor: image-set(url(../img/cursor/dot.png) 1x, url(../img/cursor/dot@2x.png) 2x) 8 8, auto; }
+html.aim.on-orange, html.aim.on-orange *:not(input, textarea, select, option) { cursor: url(../img/cursor/dot-ink.png) 8 8, auto; cursor: image-set(url(../img/cursor/dot-ink.png) 1x, url(../img/cursor/dot-ink@2x.png) 2x) 8 8, auto; }
+html.aim.aim input:is([type=radio], [type=checkbox], [type=submit]) { cursor: inherit; }
+.ring { position: fixed; z-index: 200; top: -50px; left: -50px; width: 100px; height: 100px; pointer-events: none; color: var(--orange); opacity: 0; transition: opacity .2s, color .15s; will-change: transform; }
+.ring.on { opacity: 1; } .ring.off { opacity: 0; } .on-orange .ring { color: var(--ink); }
+.ring svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; } .ring circle { fill: none; stroke: currentColor; stroke-width: 1.6; } .ring .halo { stroke: #0f0e0d59; stroke-width: 3.2; } .on-orange .ring .halo { stroke: none; }
+/* the eagle's eye, in percent of the picture (tools/eye.py) */
+.eye { position: absolute; left: 60.4667%; top: 34.8926%; width: 20%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.poster-mark .eye img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eye svg { position: absolute; left: 24.4%; top: 20.4%; width: 47.2%; height: 53%; fill: #f0eeed; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } @view-transition { navigation: none; } }
-@media print { .header, .footer, .closing, .actions, .skip, .check-intro .lead { display: none !important; } .check, body { background: #fff !important; color: #000; min-height: 0; } .priorities li { background: none; color: #000; border-top: 2px solid; padding: 14px 0; break-inside: avoid; } .priorities a { color: #000; } .blade-chart i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .result > * + * { margin-top: 22px; } }
+@media print { .ring, .header, .footer, .closing, .actions, .skip, .check-intro .lead { display: none !important; } .check, body { background: #fff !important; color: #000; min-height: 0; } .priorities li { background: none; color: #000; border-top: 2px solid; padding: 14px 0; break-inside: avoid; } .priorities a { color: #000; } .blade-chart i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .result > * + * { margin-top: 22px; } }
 @media (max-width: 350px) { .header .logo { width: 118px; } }
 
 /* announcement, articles and extra pages (written in the CMS) */
