@@ -202,3 +202,99 @@ $$('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
     });
   }
 }
+
+/* the ring from the logo follows the mouse, and the eagle on the home page looks at it.
+   Only for a real mouse, and never for people who asked for less motion or more contrast. */
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(forced-colors: active), (prefers-contrast: more)').matches) {
+  const root = document.documentElement, svg = (tag, props, ...kids) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(props).forEach(([k, v]) => n.setAttribute(k, v)); n.append(...kids); return n; };
+  // The dot is a cursor picture (site.css), so it never lags. The ring is drawn here.
+  const looks = { rest: { r: 21, block: 5.5, gap: 0, tick: 1 }, link: { r: 16, block: 6, gap: 3.5, tick: 0 }, photo: { r: 38, block: 0, gap: 0, tick: 0 }, photoLink: { r: 28, block: 0, gap: 0, tick: 0 } }; // plain over photos: they show people, and this must never look like a gun sight
+  const halo = svg('circle', { class: 'halo' }), hoop = svg('circle', {});
+  const blocks = [0, 90, 180, 270].map((a) => svg('path', { transform: `rotate(${a})` })), ticks = [45, 135, 225, 315].map((a) => svg('path', { transform: `rotate(${a})` }));
+  const ring = el('div', { className: 'ring' }, svg('svg', { viewBox: '-50 -50 100 100', 'aria-hidden': 'true' }, halo, hoop, ...blocks, ...ticks));
+  const draw = ({ r, block, gap, tick }) => {
+    halo.setAttribute('r', r); hoop.setAttribute('r', r);
+    const top = gap - r, end = top + block; // four blocks on the hoop; they move in when it locks on
+    blocks.forEach((b) => { b.setAttribute('d', `M-3.200 ${top}L3.200 ${top}L1.900 ${end}L-1.900 ${end}Z`); b.style.opacity = Math.min(1, block / 3); });
+    ticks.forEach((t) => { t.setAttribute('d', `M-.9 ${-r}L.9 ${-r}L0 ${-r + 7.5 * tick}Z`); t.style.opacity = tick; });
+  };
+
+  let mouse = null;
+  // What the mouse is over: a link, a photo or neither, and whether that surface is orange.
+  const orange = (c) => { const [r, g, b, a = 1] = (c.match(/[\d.]+/g) || []).map(Number); return a < .5 ? null : r > 200 && g > 60 && g < 150 && b < 80; };
+  const onOrange = (n) => {
+    if (n.closest('.path-tall li, .answers button')) return true; // these turn orange under the mouse
+    const blade = n.closest('.blade.open');
+    if (blade && innerWidth >= 1100) { // its orange part: a share of the width, leaning 12 degrees
+      const b = blade.getBoundingClientRect(), share = blade.matches(':first-child') ? .68 : .62;
+      return mouse.x < b.left + (b.bottom - mouse.y) * .2126 + blade.offsetWidth * share;
+    }
+    for (; n && n !== document; n = n.parentElement) {
+      if (n.tagName === 'IMG') return false;
+      const own = orange(getComputedStyle(n, n.matches('.btn') ? '::before' : null).backgroundColor); // a button's colour is on its slanted shape
+      if (own !== null) return own;
+    }
+    return false;
+  };
+  const read = (n) => {
+    const label = n.closest('label'), field = n.closest('input, textarea, select');
+    const link = n.closest('a[href], button, summary') || (label && /radio|checkbox/.test(label.control?.type));
+    ring.classList.toggle('off', !!field && !/radio|checkbox/.test(field.type));
+    const lit = onOrange(n), pictured = n.closest('.blade:not(.open)') || (link && link !== true && $('img', link));
+    root.classList.toggle('on-orange', lit);
+    return link ? (pictured ? looks.photoLink : looks.link) : n.tagName === 'IMG' && !lit ? looks.photo : looks.rest;
+  };
+
+  // The eagle: its white P is lifted off the picture so it can move like a pupil.
+  const mark = $('.poster-mark'), eye = mark && el('span', { className: 'eye' }, svg('svg', { viewBox: '0 0 2186 2442' }, svg('use', { href: 'assets/img/logo/mark.svg#mark' })));
+  let pupil = null;
+  if (eye) {
+    const iris = el('img', { alt: '' });
+    iris.src = 'assets/img/cut/eagle-eye.webp';
+    iris.decode().then(() => { eye.prepend(iris); mark.append(eye); pupil = { x: 0, y: 0, node: $('svg', eye) }; go(); }).catch(() => { /* the picture stays as it was */ });
+  }
+
+  let now = null, want = looks.rest, over = null, frame = 0, last = 0, press = 0, stale = false;
+  const step = (t) => {
+    const ms = Math.max(1, Math.min(50, t - last)), k = (speed) => 1 - Math.exp(-ms / speed); // the same feel at any refresh rate
+    last = t; frame = 0;
+    if (stale) { stale = false; const n = document.elementFromPoint(mouse.x, mouse.y); if (n) { over = n; want = read(n); } }
+    let moving = false;
+    const ease = (o, key, to, speed, near) => { const d = to - o[key]; if (Math.abs(d) < near) o[key] = to; else { o[key] += d * k(speed); moving = true; } };
+    ease(now, 'x', mouse.x, 55, .1); ease(now, 'y', mouse.y, 55, .1);
+    for (const key in want) ease(now, key, want[key], 70, .02);
+    if (press > 0) { press = Math.max(0, press - ms / 260); moving = true; }
+    ring.style.transform = `translate(${now.x}px, ${now.y}px)`;
+    draw(press ? { ...now, r: now.r * (1 - .28 * Math.sin(press * Math.PI)) } : now);
+    if (pupil) {
+      const b = eye.getBoundingClientRect(), dx = mouse.x - (b.left + b.width / 2), dy = mouse.y - (b.top + b.height / 2), far = Math.hypot(dx, dy) || 1;
+      if (b.bottom > 0) {
+        const pull = Math.min(1, far / (b.width * 1.6)); // eases to the middle as the mouse reaches the eye
+        ease(pupil, 'x', dx / far * pull, 130, .002); ease(pupil, 'y', dy / far * pull, 130, .002);
+        pupil.node.style.transform = `translate(${pupil.x * 21}%, ${pupil.y * 13}%) scale(${1 - Math.abs(pupil.x) * .09}, ${1 - Math.abs(pupil.y) * .07})`;
+      }
+    }
+    if (moving) go();
+  };
+  function go() { if (!frame && mouse) { frame = requestAnimationFrame(step); } }
+  const hide = () => { ring.classList.remove('on'); };
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return hide();
+    mouse = { x: e.clientX, y: e.clientY };
+    if (!now) { now = { ...mouse, ...looks.rest }; root.classList.add('aim'); }
+    else if (!ring.classList.contains('on')) Object.assign(now, mouse); // appear where the mouse is
+    const home = $('dialog[open]') || document.body; // the phone menu covers everything else
+    if (ring.parentNode !== home) home.append(ring);
+    ring.classList.add('on');
+    if (e.target !== over || e.target.closest?.('.blade.open')) { over = e.target; want = read(over.closest ? over : document.body); }
+    if (!frame) last = performance.now();
+    go();
+  }, { passive: true });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && now) { press = 1; go(); } }, { passive: true });
+  const again = () => { if (mouse) { stale = true; go(); } }; // the page may have changed under the mouse
+  document.addEventListener('click', again); document.addEventListener('transitionend', (e) => { if (!ring.contains(e.target)) again(); });
+  addEventListener('scroll', again, { passive: true });
+  root.addEventListener('pointerleave', hide);
+  addEventListener('blur', hide);
+}
